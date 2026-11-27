@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Mass Pro" />
-  <title>iPhone Pro Hypertrophy & All-Contingency OS v8.0</title>
+  <title>iPhone Pro Hypertrophy & All-Contingency OS v8.1</title>
   <style>
     :root {
       --bg: #000000;
@@ -635,6 +635,7 @@
       </div>
       <div class="scenario-scroll">
         <button class="scenario-chip amber-active" data-situation="normal" onclick="setSituation('normal')">✅ Normal Plan</button>
+        <button class="scenario-chip amber-active" data-situation="afternoon_gym" onclick="setSituation('afternoon_gym')">🌞 Noon / 4:30 PM Gym</button>
         <button class="scenario-chip amber-active" data-situation="morning_sex" onclick="setSituation('morning_sex')">❤️ Morning Sex</button>
         <button class="scenario-chip amber-active" data-situation="slept_late" onclick="setSituation('slept_late')">🥱 Slept Late (1–2 AM)</button>
         <button class="scenario-chip amber-active" data-situation="woke_late" onclick="setSituation('woke_late')">⏰ Woke Up Late</button>
@@ -654,6 +655,7 @@
         <span style="font-size:0.7rem; color:var(--ring-cyan);">Max 1 Banana + 2 Dates</span>
       </div>
       <div class="scenario-scroll">
+        <button class="scenario-chip" data-mode="afternoon_gym" onclick="changeMode('afternoon_gym')">🌞 Noon / 4:30 PM Gym</button>
         <button class="scenario-chip" data-mode="morning" onclick="changeMode('morning')">☀️ Work 6:30 AM Gym</button>
         <button class="scenario-chip" data-mode="late_evening_gym" onclick="changeMode('late_evening_gym')">⏰ Woke Late → Eve Gym</button>
         <button class="scenario-chip" data-mode="slept_in_rest" onclick="changeMode('slept_in_rest')">😴 Rest / No Gym Today</button>
@@ -817,6 +819,7 @@
 
 <script>
   const modeNames = {
+    afternoon_gym: "Noon / 4:30 PM Gym",
     morning: "Work 6:30 AM Gym",
     late_evening_gym: "Woke Late → Eve Gym",
     slept_in_rest: "Rest / No Gym Today",
@@ -831,8 +834,12 @@
       advice: "✅ <strong>Normal Day:</strong> Follow your scheduled meals below, keep caffeine before 4:00 PM, stay at max 1 banana + 2 dates/day, and hit your 8 glasses of water.",
       autoMode: null
     },
+    afternoon_gym: {
+      advice: "🌞 <strong>Noon or Afternoon Gym (12:00 PM – 5:30 PM):</strong> Have 1 Banana + ⅓ scoop Whey + 5g Creatine 20–30 mins before lifting (NO caffeine if it's past 4:00 PM!). Drink your remaining ⅔ scoop Whey right after lifting, followed by your batch chicken/shrimp & rice.",
+      autoMode: "afternoon_gym"
+    },
     morning_sex: {
-      advice: "❤️ <strong>Had Sex First Thing in the Morning:</strong> Zero muscle or testosterone loss! Drink 400ml water + 5g Creatine + 1 Banana + ⅓ scoop Whey, wait 25–30 mins while showering so post-orgasm relaxation clears, then go lift normally. (If short on time before metro, shift gym to tonight).",
+      advice: "❤️ <strong>Had Sex First Thing in the Morning:</strong> Zero muscle or testosterone loss! Drink 400ml water + 5g Creatine + 1 Banana + ⅓ scoop Whey, wait 25–30 mins while showering so post-orgasm relaxation clears, then go lift normally.",
       autoMode: "morning"
     },
     slept_late: {
@@ -840,11 +847,11 @@
       autoMode: "slept_in_rest"
     },
     woke_late: {
-      advice: "⏰ <strong>Woke Up Late (8:30–9:30 AM):</strong> Don't skip morning fuel! Drink 1 scoop Whey in unsweetened almond milk + 1 banana before the metro, eat 2 boiled eggs at 10 AM at your desk (with D3 & Joint Vibrance), and train tonight—or use the 25-Min Express workout.",
+      advice: "⏰ <strong>Woke Up Late (8:30–9:30 AM):</strong> Don't skip morning fuel! Drink 1 scoop Whey in unsweetened almond milk + 1 banana before the metro, eat 2 boiled eggs at 10 AM at your desk (with D3 & Joint Vibrance), and train afternoon or tonight.",
       autoMode: "late_evening_gym"
     },
     missed_gym_tired: {
-      advice: "🪫 <strong>Missed Gym / Super Tired / Worked Late:</strong> Skip the gym guilt-free! Muscle grows during recovery. Simply push your weekly split forward by 1 day (e.g., 4-day split becomes 3-day this week). Still check off your 135g protein & water below so today counts!",
+      advice: "🪫 <strong>Missed Gym / Super Tired / Worked Late:</strong> Skip the gym guilt-free! Muscle grows during recovery. Simply push your weekly split forward by 1 day. Still check off your 135g protein & water below so today counts!",
       autoMode: "slept_in_rest"
     },
     no_lunch: {
@@ -866,6 +873,13 @@
   };
 
   const mealPlans = {
+    afternoon_gym: [
+      { id: "ag1", time: "9:30 – 10:00 AM", title: "Breakfast: 2 Boiled Eggs + Whole-Grain Bread + D3 + Joint Vibrance", pro: 22, cal: 370, desc: "2 whole boiled eggs + 2 slices Golden Day Brown Arabic Bread + ¼ Avocado + Vitamin D3 + Joint Vibrance (cold water + lemon). Coffee/tea before 4:00 PM." },
+      { id: "ag2", time: "1:30 – 2:00 PM", title: "Main Lunch: Batch Chicken/Tuna + Rice + Bustanica Greens", pro: 48, cal: 690, desc: "185g Grilled Chicken Breast (or rinsed Canned Tuna + EVOO + Lemon) + 1.5 cups Rice + Bustanica Power Blend." },
+      { id: "ag3", time: "30 MIN PRE-GYM", title: "Pre-Gym Ignition + 5g Creatine (Zero Caffeine After 4 PM!)", pro: 10, cal: 190, desc: "400ml Water + 5g Creatine + 1 Banana (max 1/day) + ⅓ scoop Whey in water right before heading to the gym." },
+      { id: "ag4", time: "RIGHT POST-GYM", title: "Post-Gym Remaining ⅔ Scoop Whey + Walnuts", pro: 22, cal: 280, desc: "Remaining ⅔ scoop Whey in unsweetened almond milk + small handful of raw unsalted walnuts.", badge: "1/1 Scoop Liver-Safe Cap" },
+      { id: "ag5", time: "8:30 – 9:30 PM", title: "High-Protein Recovery Dinner", pro: 42, cal: 620, desc: "185g Batch Chicken or Shrimp + Rice or Paulig Multigrain Wrap + Bustanica greens (or Chickpea & Tomato Soup)." }
+    ],
     morning: [
       { id: "m1", time: "6:45 AM", title: "Pre-Gym Fuel + 5g Creatine (1/3 Whey)", pro: 10, cal: 190, desc: "400ml Water + 5g Creatine + 1 Banana (max 1/day) + 1/3 scoop Whey in water before lifting." },
       { id: "m2", time: "8:45 AM", title: "Post-Gym 2/3 Whey + Joint Vibrance + D3", pro: 22, cal: 290, desc: "Remaining 2/3 Whey + ½ cup Oats in unsweetened almond milk + Joint Vibrance (cold water + lemon) + Vitamin D3.", badge: "1/1 Scoop Whey · Zero Orange Juice" },
@@ -1611,7 +1625,7 @@
     timerInt = setInterval(() => {
       rem--;
       if (rem <= 0) {
-        clearInterval(timerInterval);
+        clearInterval(timerInt);
         el.innerText = "DONE! ✅";
       } else {
         el.innerText = fmt(rem);
