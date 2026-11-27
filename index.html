@@ -1,615 +1,1626 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Transformation Blueprint App</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
-    
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #000000; /* Deep Black */
-            color: #FFFFFF; /* Crisp White */
-            -webkit-font-smoothing: antialiased;
-        }
-        
-        /* Gymshark-inspired minimal scrollbar */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #000000; }
-        ::-webkit-scrollbar-thumb { background: #333333; border-radius: 10px; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Mass Pro" />
+  <title>iPhone Pro Hypertrophy & All-Contingency OS v8.0</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #1c1c1e;
+      --card-elevated: #2c2c2e;
+      --text: #ffffff;
+      --muted: #8e8e93;
+      --ring-pink: #fa114f;
+      --ring-green: #a4ff00;
+      --ring-cyan: #00f5ea;
+      --ios-purple: #bf5af2;
+      --ios-indigo: #5e5ce6;
+      --ios-blue: #0a84ff;
+      --ios-amber: #ff9f0a;
+      --border: #2c2c2e;
+    }
 
-        .tab-active {
-            background-color: #FFFFFF;
-            color: #000000;
-            border-color: #FFFFFF;
-        }
-        .tab-inactive {
-            background-color: transparent;
-            color: #888888;
-            border-color: #333333;
-        }
-        .tab-inactive:hover {
-            color: #FFFFFF;
-            border-color: #666666;
-        }
-        
-        .card {
-            background-color: #111111; /* Very dark grey for contrast against black */
-            border-radius: 12px;
-            border: 1px solid #222222;
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-        .card:hover {
-            border-color: #444444;
-        }
-        
-        .btn-primary {
-            background-color: #FFFFFF;
-            color: #000000;
-            font-weight: bold;
-            transition: background-color 0.2s ease;
-        }
-        .btn-primary:hover {
-            background-color: #CCCCCC;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    }
 
-        .checklist-item label {
-            transition: color 0.2s ease, text-decoration 0.2s ease;
-        }
-        .checklist-item input:checked + label {
-            text-decoration: line-through;
-            color: #555555;
-        }
-        .checklist-item input {
-            accent-color: #FFFFFF;
-        }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-top: env(safe-area-inset-top, 14px);
+      padding-bottom: 105px;
+      overflow-x: hidden;
+    }
 
-        .chart-container {
-            position: relative;
-            width: 100%;
-            height: 300px;
-        }
-    </style>
+    .ios-header {
+      padding: 12px 18px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      position: sticky;
+      top: 0;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      z-index: 40;
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .ios-date-sub {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .ios-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .score-pill {
+      background: rgba(164, 255, 0, 0.14);
+      border: 1px solid rgba(164, 255, 0, 0.45);
+      color: var(--ring-green);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .week-strip {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 16px 12px;
+      background: #000;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .day-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 10px;
+    }
+
+    .day-col.selected {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .day-letter {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .day-col.selected .day-letter {
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .mini-ring-wrap {
+      width: 34px;
+      height: 34px;
+      position: relative;
+    }
+
+    .screen {
+      display: none;
+      padding: 14px 16px;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .ios-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .watch-sync-banner {
+      background: linear-gradient(135deg, rgba(250, 17, 79, 0.16), rgba(0, 245, 234, 0.12));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .watch-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ring-green);
+      display: inline-block;
+      margin-right: 5px;
+      box-shadow: 0 0 8px var(--ring-green);
+    }
+
+    .rings-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .rings-svg-box {
+      position: relative;
+      width: 154px;
+      height: 154px;
+      flex-shrink: 0;
+    }
+
+    .rings-center-score {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .rings-center-score .big-pct {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .rings-center-score .sub-lbl {
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .rings-stats {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ring-stat-label {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .ring-stat-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .val-pink { color: var(--ring-pink); }
+    .val-green { color: var(--ring-green); }
+    .val-cyan { color: var(--ring-cyan); }
+    .val-purple { color: var(--ios-purple); }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .metric-box {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .metric-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .metric-sub {
+      font-size: 0.67rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .metric-big {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 4px 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .quick-btn-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .ios-btn {
+      flex: 1;
+      background: var(--card-elevated);
+      color: #fff;
+      border: none;
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ios-btn:active {
+      background: #3a3a3c;
+    }
+
+    .scenario-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .scenario-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scenario-chip {
+      background: var(--card-elevated);
+      color: var(--muted);
+      border: 1px solid transparent;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .scenario-chip.active {
+      background: var(--ring-pink);
+      color: #fff;
+    }
+
+    .scenario-chip.green-active.active {
+      background: var(--ring-green);
+      color: #000;
+    }
+
+    .scenario-chip.amber-active.active {
+      background: var(--ios-amber);
+      color: #000;
+    }
+
+    .advisor-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 159, 10, 0.12);
+      border-left: 3px solid var(--ios-amber);
+      font-size: 0.78rem;
+      color: #ffe5b4;
+      line-height: 1.4;
+    }
+
+    .check-item {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .check-item.done {
+      background: rgba(164, 255, 0, 0.07);
+      border-color: rgba(164, 255, 0, 0.3);
+    }
+
+    .ios-circle-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 0.85rem;
+      color: transparent;
+    }
+
+    .check-item.done .ios-circle-check {
+      background: var(--ring-green);
+      border-color: var(--ring-green);
+      color: #000;
+      font-weight: 900;
+    }
+
+    .check-body {
+      flex: 1;
+    }
+
+    .check-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ring-pink);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .check-meta.green-meta { color: var(--ring-green); }
+    .check-meta.purple-meta { color: var(--ios-purple); }
+    .check-meta.cyan-meta { color: var(--ring-cyan); }
+
+    .check-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .check-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    .liver-badge {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.68rem;
+      background: rgba(0, 245, 234, 0.12);
+      color: var(--ring-cyan);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .weight-input {
+      background: #000;
+      border: 1px solid #3a3a3c;
+      color: #fff;
+      padding: 6px 8px;
+      border-radius: 8px;
+      width: 110px;
+      font-size: 0.78rem;
+      margin-top: 6px;
+    }
+
+    .ios-tabbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: rgba(20, 20, 22, 0.92);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-top: 0.5px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px calc(env(safe-area-inset-bottom, 12px) + 6px);
+      z-index: 50;
+    }
+
+    .tab-item {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.62rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .tab-item .tab-icon {
+      font-size: 1.18rem;
+    }
+
+    .tab-item.active {
+      color: var(--ring-green);
+    }
+
+    textarea.code-box {
+      width: 100%;
+      height: 85px;
+      background: #000;
+      color: var(--ring-green);
+      border: 1px solid #3a3a3c;
+      border-radius: 10px;
+      padding: 8px;
+      font-family: monospace;
+      font-size: 0.72rem;
+      margin-top: 8px;
+    }
+  </style>
 </head>
-<body class="pb-20">
-    <div class="container mx-auto p-4 sm:p-6 lg:p-8 max-w-5xl">
-        <!-- Header -->
-        <header class="text-center mb-8 pt-4">
-            <h1 class="text-4xl md:text-5xl font-black uppercase tracking-tight text-white mb-2">Gain 2026</h1>
-            <p class="text-sm font-medium text-gray-400 uppercase tracking-widest">60kg to 75kg Blueprint</p>
-        </header>
+<body>
 
-        <!-- Navigation -->
-        <div id="tabs" class="mb-10 flex justify-center flex-wrap gap-3">
-            <button data-tab="dashboard" class="tab tab-active px-6 py-2 text-sm font-bold uppercase rounded-full border transition">Dashboard</button>
-            <button data-tab="nutrition" class="tab tab-inactive px-6 py-2 text-sm font-bold uppercase rounded-full border transition">Nutrition</button>
-            <button data-tab="training" class="tab tab-inactive px-6 py-2 text-sm font-bold uppercase rounded-full border transition">Training</button>
-            <button data-tab="progress" class="tab tab-inactive px-6 py-2 text-sm font-bold uppercase rounded-full border transition">Progress</button>
+  <!-- TOP HEADER -->
+  <header class="ios-header">
+    <div>
+      <div class="ios-date-sub" id="headerDateText">FRIDAY, NOV 27</div>
+      <div class="ios-title" id="headerScreenTitle">Summary</div>
+    </div>
+    <div class="score-pill">
+      <span>🔥 Score:</span>
+      <span id="topScoreText">0%</span>
+    </div>
+  </header>
+
+  <!-- 7-DAY APPLE FITNESS RING STRIP -->
+  <div class="week-strip" id="weekStrip"></div>
+
+  <!-- SCREEN 1: SUMMARY (RINGS + CONTINGENCIES + CLEAN MASS NUTRITION) -->
+  <div id="screen-summary" class="screen active">
+
+    <!-- Apple Watch & Lab Sync Banner -->
+    <div class="watch-sync-banner">
+      <div>
+        <div style="font-size:0.78rem; font-weight:800;">
+          <span class="watch-status-dot"></span>Apple Watch & TG Control (177 → &lt;150)
         </div>
-
-        <main id="tab-content">
-            
-            <!-- DASHBOARD TAB -->
-            <div id="dashboard-content" class="content">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    
-                    <!-- Today's Overview -->
-                    <div class="card p-6 md:col-span-2 flex flex-col md:flex-row items-center justify-between">
-                        <div>
-                            <h2 class="text-2xl font-black uppercase mb-1">Welcome Back</h2>
-                            <p id="current-date" class="text-gray-400 text-sm font-medium uppercase tracking-wide mb-4 md:mb-0"></p>
-                        </div>
-                        <div class="flex gap-6 text-center">
-                            <div>
-                                <p class="text-gray-400 text-xs uppercase tracking-wider mb-1">Target</p>
-                                <p class="text-xl font-bold">3,600 kcal</p>
-                            </div>
-                            <div>
-                                <p class="text-gray-400 text-xs uppercase tracking-wider mb-1">Protein</p>
-                                <p class="text-xl font-bold">146g</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Daily Checklist -->
-                    <div class="card p-6">
-                        <div class="flex items-center gap-2 mb-6">
-                            <i data-lucide="check-square" class="w-5 h-5 text-white"></i>
-                            <h3 class="font-bold text-lg uppercase tracking-wide">Daily Accountability</h3>
-                        </div>
-                        <div id="daily-checklist" class="space-y-4">
-                            <p class="text-sm text-yellow-500 italic" id="checklist-loading">Connecting to database...</p>
-                            <!-- Injected by JS -->
-                        </div>
-                    </div>
-
-                    <!-- Workout Focus -->
-                    <div class="card p-6">
-                        <div class="flex items-center gap-2 mb-6">
-                            <i data-lucide="dumbbell" class="w-5 h-5 text-white"></i>
-                            <h3 class="font-bold text-lg uppercase tracking-wide">Today's Protocol</h3>
-                        </div>
-                        <div class="bg-black p-4 rounded-lg border border-gray-800 text-center mb-4">
-                            <p class="text-sm text-gray-400 uppercase tracking-wider mb-1">Scheduled Session</p>
-                            <p id="today-workout" class="text-2xl font-black text-white uppercase"></p>
-                        </div>
-                        <div class="text-sm text-gray-400 space-y-2">
-                            <p><strong class="text-white">Primary Time:</strong> 6:30 AM - 7:30 AM</p>
-                            <p><strong class="text-white">Fallback:</strong> Noon or Afternoon (If you sleep in!)</p>
-                            <p class="mt-4 italic border-t border-gray-800 pt-3">"Discipline is doing what you hate to do, but doing it like you love it."</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- NUTRITION TAB -->
-            <div id="nutrition-content" class="content hidden">
-                <div class="card p-6 mb-6 border-l-4 border-l-white">
-                    <h3 class="font-black text-xl uppercase mb-2">The Morning Routine</h3>
-                    <p class="text-gray-300 text-sm leading-relaxed mb-4">Start your day right to protect your liver and heart, and prime your body for the 6:30 AM workout.</p>
-                    <div class="bg-black p-4 rounded-lg flex items-start gap-4">
-                        <i data-lucide="coffee" class="w-6 h-6 text-white shrink-0 mt-1"></i>
-                        <div>
-                            <p class="font-bold">6:00 AM - The Health Elixir & Snack</p>
-                            <p class="text-sm text-gray-400 mt-1">Warm water, honey, black pepper, lemon, and turmeric. Followed immediately by 1 large apple & 2 tbsp peanut butter for training energy.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <div class="card p-6 lg:col-span-1">
-                        <h3 class="font-bold text-lg uppercase tracking-wide mb-6">Macro Split</h3>
-                        <div class="chart-container h-48">
-                            <canvas id="macroChart"></canvas>
-                        </div>
-                    </div>
-                    
-                    <div class="card p-6 lg:col-span-2">
-                        <h3 class="font-bold text-lg uppercase tracking-wide mb-6">Daily Meal Schedule</h3>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-sm">
-                                <thead>
-                                    <tr class="border-b border-gray-800 text-gray-400 uppercase tracking-wider">
-                                        <th class="py-3 font-medium">Time</th>
-                                        <th class="py-3 font-medium">Meal</th>
-                                        <th class="py-3 font-medium">Details</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="meal-plan-body">
-                                    <!-- Injected by JS -->
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TRAINING TAB -->
-            <div id="training-content" class="content hidden">
-                <div class="flex justify-center mb-8 gap-2 flex-wrap" id="workout-tabs">
-                    <button data-workout="upperA" class="workout-tab btn-primary px-5 py-2 text-xs font-bold uppercase rounded-full">Upper A</button>
-                    <button data-workout="lowerA" class="workout-tab bg-transparent text-gray-400 hover:text-white border border-gray-800 px-5 py-2 text-xs font-bold uppercase rounded-full transition">Lower A</button>
-                    <button data-workout="upperB" class="workout-tab bg-transparent text-gray-400 hover:text-white border border-gray-800 px-5 py-2 text-xs font-bold uppercase rounded-full transition">Upper B</button>
-                    <button data-workout="lowerB" class="workout-tab bg-transparent text-gray-400 hover:text-white border border-gray-800 px-5 py-2 text-xs font-bold uppercase rounded-full transition">Lower B</button>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <!-- Left Column: Warmup/Cooldown -->
-                    <div class="space-y-6">
-                        <div class="card p-5">
-                            <h4 class="font-bold uppercase tracking-wide mb-4 text-sm flex items-center gap-2"><i data-lucide="flame" class="w-4 h-4"></i> Dynamic Warm-Up</h4>
-                            <ul class="space-y-3 text-sm text-gray-300" id="warmup-list"></ul>
-                        </div>
-                        <div class="card p-5">
-                            <h4 class="font-bold uppercase tracking-wide mb-4 text-sm flex items-center gap-2"><i data-lucide="snowflake" class="w-4 h-4"></i> Static Cool-Down</h4>
-                            <ul class="space-y-3 text-sm text-gray-300" id="cooldown-list"></ul>
-                        </div>
-                    </div>
-
-                    <!-- Right Column: Exercises -->
-                    <div class="lg:col-span-2 space-y-4" id="workout-details">
-                        <!-- Injected by JS -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- PROGRESS TAB -->
-            <div id="progress-content" class="content hidden">
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    
-                    <!-- Log Weight Input -->
-                    <div class="card p-6 flex flex-col justify-center">
-                        <h3 class="font-bold text-lg uppercase tracking-wide mb-2">Log Bodyweight</h3>
-                        <p class="text-xs text-gray-400 mb-6">Log your morning weight to track your +0.25kg/week goal. Data saves automatically.</p>
-                        
-                        <div class="flex gap-2">
-                            <input type="number" id="weight-input" step="0.1" placeholder="e.g. 60.5" class="w-full bg-black border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-white transition">
-                            <button id="save-weight-btn" class="btn-primary px-6 rounded-lg whitespace-nowrap">Save</button>
-                        </div>
-                        <p id="weight-status" class="text-xs mt-3 text-green-400 hidden">Weight saved successfully!</p>
-                    </div>
-
-                    <!-- Chart -->
-                    <div class="card p-6 lg:col-span-2">
-                        <h3 class="font-bold text-lg uppercase tracking-wide mb-4">Weight Trend</h3>
-                        <div class="chart-container">
-                            <canvas id="progressChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </main>
+        <div style="font-size:0.68rem; color:var(--muted);" id="watchSyncStatusText">
+          Zero added sugar · High fiber · 1-Scoop Whey cap
+        </div>
+      </div>
+      <button class="ios-btn" style="flex:0 0 auto; padding:7px 11px; background:var(--ring-pink);" onclick="openQuickWatchModal()">
+        ⌚ Sync Watch
+      </button>
     </div>
 
-    <!-- Firebase & App Logic -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, setDoc, onSnapshot, query } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    <div class="ios-card">
+      <div class="card-header-row">
+        <span class="card-title">Clean Lean Mass & Recovery Rings</span>
+        <span style="font-size:0.72rem; color:var(--ring-green);" id="activeSplitBadge">4-Day Pro Split</span>
+      </div>
 
-        // --- FIREBASE INIT & CONFIG ---
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'transformation-app-2026';
-        
-        // 🚨 IMPORTANT FOR GITHUB: Paste your EXACT Firebase config here! 🚨
-        // Go to Firebase -> Project Settings (Gear icon) -> General -> "Your apps"
-        let firebaseConfig = {
-            apiKey: "AIzaSyB-tRI_B3fy1cXzkPPToSshS5U9nyLd5lw",
-            authDomain: "rise-and-shine-a36bd.firebaseapp.com",
-            projectId: "rise-and-shine-a36bd",
-            storageBucket: "rise-and-shine-a36bd.firebasestorage.app",
-            messagingSenderId: "988039757670",
-            appId: "1:988039757670:web:393f876d6eb7ab56a392a7",
-            measurementId: "G-QNPLY556R5"
-        };
-        
-        // Safely fallback for the canvas preview (does not affect your GitHub deployment)
-        try {
-            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                firebaseConfig = JSON.parse(__firebase_config);
-            }
-        } catch(e) { 
-            console.error("Firebase config parsing error:", e);
+      <div class="rings-hero">
+        <div class="rings-svg-box">
+          <svg width="154" height="154" viewBox="0 0 156 156">
+            <circle cx="78" cy="78" r="64" stroke="#330916" stroke-width="14" fill="none" />
+            <circle cx="78" cy="78" r="47" stroke="#223300" stroke-width="14" fill="none" />
+            <circle cx="78" cy="78" r="30" stroke="#003133" stroke-width="14" fill="none" />
+
+            <circle id="ringMove" cx="78" cy="78" r="64" stroke="#fa114f" stroke-width="14"
+              stroke-linecap="round" fill="none" transform="rotate(-90 78 78)"
+              stroke-dasharray="402.12" stroke-dashoffset="402.12"
+              style="transition: stroke-dashoffset 0.45s ease;" />
+
+            <circle id="ringExercise" cx="78" cy="78" r="47" stroke="#a4ff00" stroke-width="14"
+              stroke-linecap="round" fill="none" transform="rotate(-90 78 78)"
+              stroke-dasharray="295.31" stroke-dashoffset="295.31"
+              style="transition: stroke-dashoffset 0.45s ease;" />
+
+            <circle id="ringStand" cx="78" cy="78" r="30" stroke="#00f5ea" stroke-width="14"
+              stroke-linecap="round" fill="none" transform="rotate(-90 78 78)"
+              stroke-dasharray="188.50" stroke-dashoffset="188.50"
+              style="transition: stroke-dashoffset 0.45s ease;" />
+          </svg>
+          <div class="rings-center-score">
+            <span class="big-pct" id="centerScoreText">0%</span>
+            <span class="sub-lbl">Day Score</span>
+          </div>
+        </div>
+
+        <div class="rings-stats">
+          <div>
+            <div class="ring-stat-label">Lean Protein & Fiber (40 pts)</div>
+            <div class="ring-stat-val val-pink" id="statProtein">0/135g PRO</div>
+            <div style="font-size:0.68rem; color:var(--muted);" id="statCals">0 / 2,400 CAL</div>
+          </div>
+          <div>
+            <div class="ring-stat-label">Hypertrophy & Watch Ex (30 pts)</div>
+            <div class="ring-stat-val val-green" id="statExercise">0/6 SETS · 0m</div>
+          </div>
+          <div>
+            <div class="ring-stat-label">Water, Steps & Sleep (30 pts)</div>
+            <div class="ring-stat-val val-cyan" id="statHydration">0.0L · 7h Sleep</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4-METRIC APPLE WATCH & HEALTH GRID -->
+    <div class="two-col-grid">
+      <div class="metric-box">
+        <div>
+          <div class="metric-label"><span>👟 Watch Steps</span></div>
+          <div class="metric-sub">Clears Blood Triglycerides</div>
+          <div class="metric-big val-purple" id="stepsValueText">0</div>
+        </div>
+        <div class="quick-btn-row">
+          <button class="ios-btn" onclick="addSteps(1500)">+1.5k</button>
+          <button class="ios-btn" onclick="openQuickWatchModal()">Exact</button>
+        </div>
+      </div>
+
+      <div class="metric-box">
+        <div>
+          <div class="metric-label"><span>🔥 Watch Active Burn</span></div>
+          <div class="metric-sub" id="watchWorkoutSub">Red Ring + Exercise Min</div>
+          <div class="metric-big val-pink" id="watchBurnBig">0 CAL</div>
+        </div>
+        <div class="quick-btn-row">
+          <button class="ios-btn" onclick="addWatchBurn(150, 15)">+150 Cal</button>
+          <button class="ios-btn" onclick="openQuickWatchModal()">Sync</button>
+        </div>
+      </div>
+
+      <div class="metric-box">
+        <div>
+          <div class="metric-label"><span>🛏️ Health Sleep</span></div>
+          <div class="metric-sub">Caffeine Cutoff: 4:00 PM</div>
+          <div class="metric-big" style="color:var(--ios-indigo);" id="sleepHoursBig">7.0 hrs</div>
+        </div>
+        <div class="quick-btn-row">
+          <button class="ios-btn" onclick="addSleep(0.5)">+0.5h</button>
+          <button class="ios-btn" onclick="addSleep(-0.5)">-</button>
+        </div>
+      </div>
+
+      <div class="metric-box">
+        <div>
+          <div class="metric-label"><span>💧 Low-Sodium Hydration</span></div>
+          <div class="metric-sub">Target: 8 Glasses (2.4L)</div>
+          <div class="metric-big val-cyan" id="waterGlassesBig">0 / 8</div>
+        </div>
+        <div class="quick-btn-row">
+          <button class="ios-btn" onclick="addWater(1)">+1 Glass</button>
+          <button class="ios-btn" onclick="addWater(-1)">-</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALL-POSSIBILITIES CONTINGENCY PICKER -->
+    <div class="ios-card">
+      <div class="card-header-row">
+        <span class="card-title">🚨 Life Happened — Pick Your Situation</span>
+        <span style="font-size:0.7rem; color:var(--ios-amber);">Auto-Adjusts Day</span>
+      </div>
+      <div class="scenario-scroll">
+        <button class="scenario-chip amber-active" data-situation="normal" onclick="setSituation('normal')">✅ Normal Plan</button>
+        <button class="scenario-chip amber-active" data-situation="morning_sex" onclick="setSituation('morning_sex')">❤️ Morning Sex</button>
+        <button class="scenario-chip amber-active" data-situation="slept_late" onclick="setSituation('slept_late')">🥱 Slept Late (1–2 AM)</button>
+        <button class="scenario-chip amber-active" data-situation="woke_late" onclick="setSituation('woke_late')">⏰ Woke Up Late</button>
+        <button class="scenario-chip amber-active" data-situation="missed_gym_tired" onclick="setSituation('missed_gym_tired')">🪫 Super Tired / Late Work</button>
+        <button class="scenario-chip amber-active" data-situation="no_lunch" onclick="setSituation('no_lunch')">🥗 Nothing for Lunch</button>
+        <button class="scenario-chip amber-active" data-situation="no_dinner" onclick="setSituation('no_dinner')">🌙 Nothing for Dinner</button>
+        <button class="scenario-chip amber-active" data-situation="eating_out" onclick="setSituation('eating_out')">🍽️ Restaurant w/ GF</button>
+        <button class="scenario-chip amber-active" data-situation="feeling_sick" onclick="setSituation('feeling_sick')">🤒 Sick / Run Down</button>
+      </div>
+      <div class="advisor-box" id="situationAdviceBox"></div>
+    </div>
+
+    <!-- WAKE-UP SCHEDULE SELECTOR -->
+    <div class="ios-card" style="padding-bottom:10px;">
+      <div class="card-header-row">
+        <span class="card-title">Today's Meal Timeline</span>
+        <span style="font-size:0.7rem; color:var(--ring-cyan);">Max 1 Banana + 2 Dates</span>
+      </div>
+      <div class="scenario-scroll">
+        <button class="scenario-chip" data-mode="morning" onclick="changeMode('morning')">☀️ Work 6:30 AM Gym</button>
+        <button class="scenario-chip" data-mode="late_evening_gym" onclick="changeMode('late_evening_gym')">⏰ Woke Late → Eve Gym</button>
+        <button class="scenario-chip" data-mode="slept_in_rest" onclick="changeMode('slept_in_rest')">😴 Rest / No Gym Today</button>
+        <button class="scenario-chip" data-mode="emergency_no_prep" onclick="changeMode('emergency_no_prep')">🆘 Zero-Cook Rescue Day</button>
+        <button class="scenario-chip" data-mode="boxing_day" onclick="changeMode('boxing_day')">🥊 Boxing Day</button>
+        <button class="scenario-chip" data-mode="saturday_10am" onclick="changeMode('saturday_10am')">🛌 Sat 10 AM Wake</button>
+        <button class="scenario-chip" data-mode="sunday_11am" onclick="changeMode('sunday_11am')">❤️ Sun 11 AM Girlfriend</button>
+      </div>
+    </div>
+
+    <div id="checklistContainer"></div>
+  </div>
+
+  <!-- SCREEN 2: PRO 3 / 4 / 5 DAY WORKOUT SPLITS -->
+  <div id="screen-gym" class="screen">
+    <div class="ios-card">
+      <div class="card-header-row">
+        <span class="card-title">Weekly Split & Energy Mode</span>
+        <span style="font-size:0.74rem; color:var(--ios-amber);" id="bodyWeightTop">60.0 kg</span>
+      </div>
+      <div class="scenario-scroll" style="margin-bottom:8px;">
+        <button class="scenario-chip green-active" data-split="3day" onclick="selectSplitFreq('3day')">🔥 3 Days / Week</button>
+        <button class="scenario-chip green-active" data-split="4day" onclick="selectSplitFreq('4day')">💪 4 Days / Week (Ideal)</button>
+        <button class="scenario-chip green-active" data-split="5day" onclick="selectSplitFreq('5day')">⚡ 5 Days / Week (Max Mass)</button>
+      </div>
+
+      <div class="scenario-scroll" style="margin-bottom:10px;">
+        <button class="scenario-chip amber-active" id="btnFullWorkout" onclick="toggleExpressMode(false)">🏋️‍♂️ Full Session (45–60m)</button>
+        <button class="scenario-chip amber-active" id="btnExpressWorkout" onclick="toggleExpressMode(true)">⚡ Half-Tired Express (25m Top 3)</button>
+      </div>
+
+      <div class="card-header-row" style="margin-top:6px;">
+        <span class="card-title" style="font-size:0.86rem; color:var(--muted);">Select Today's Workout Session:</span>
+      </div>
+      <div class="scenario-scroll" id="workoutDayTabs"></div>
+    </div>
+
+    <div class="ios-card">
+      <div class="card-header-row">
+        <span class="card-title">🦵 Right Knee Wall-Sit & Rest Timer</span>
+        <span style="font-size:1.25rem; font-weight:900; color:var(--ring-green);" id="wallSitTimer">00:45</span>
+      </div>
+      <div class="quick-btn-row">
+        <button class="ios-btn" style="background:var(--ring-green); color:#000;" onclick="runTimer(45)">▶ 45s Knee Wall Sit</button>
+        <button class="ios-btn" onclick="runTimer(90)">▶ 90s Set Rest</button>
+      </div>
+    </div>
+
+    <div id="gymChecklistContainer"></div>
+  </div>
+
+  <!-- SCREEN 3: 3-DAY BATCH MEAL PREP & ZERO-COOK RESCUES -->
+  <div id="screen-prep" class="screen">
+    <div class="ios-card">
+      <div class="card-header-row">
+        <span class="card-title">🍱 45-Min Batch Prep & Emergency Rescues</span>
+        <span style="font-size:0.72rem; color:var(--ring-cyan);">Zero Sugar · Low Sodium</span>
+      </div>
+      <p style="font-size:0.78rem; color:var(--muted);">
+        Cook once on Sunday or Wednesday in 45 minutes—plus zero-cook supermarket backups when you have nothing ready:
+      </p>
+    </div>
+    <div id="batchPrepContainer"></div>
+  </div>
+
+  <!-- SCREEN 4: SLEEP & COMMUTE RECOVERY OS -->
+  <div id="screen-sleep" class="screen">
+    <div class="ios-card">
+      <div class="card-header-row">
+        <span class="card-title">🌙 Nightly HGH Sleep & Metro Protocol</span>
+        <span style="font-size:0.75rem; color:var(--ios-purple);">+15 Pts to Daily Score</span>
+      </div>
+      <p style="font-size:0.78rem; color:var(--muted);">
+        Protects deep sleep (caffeine cutoff 4:00 PM), heals your left neck knot, and turns your 2×35 min metro standing commute into calf/VMO rehab:
+      </p>
+    </div>
+
+    <div id="sleepChecklistContainer"></div>
+  </div>
+
+  <!-- SCREEN 5: 7-DAY LOG, LAB TRACKER & MONTHLY UPDATER -->
+  <div id="screen-system" class="screen">
+    <div class="two-col-grid">
+      <div class="metric-box">
+        <div>
+          <div class="metric-label"><span>⚖️ Scale Weight</span></div>
+          <div class="metric-sub">Goal: 60 → 65 kg</div>
+          <div class="metric-big" style="color:var(--ios-amber);" id="bodyWeightBig">60.0 kg</div>
+        </div>
+        <div class="quick-btn-row">
+          <button class="ios-btn" onclick="adjustWeight(0.2)">+0.2 kg</button>
+          <button class="ios-btn" onclick="adjustWeight(-0.2)">-</button>
+        </div>
+      </div>
+
+      <div class="metric-box">
+        <div>
+          <div class="metric-label"><span>🩸 Triglycerides</span></div>
+          <div class="metric-sub">Goal: 177 → &lt;150 mg/dL</div>
+          <div class="metric-big" style="color:var(--ring-cyan);" id="tgValueBig">177</div>
+        </div>
+        <div class="quick-btn-row">
+          <button class="ios-btn" onclick="updateTG()">Update Lab</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ios-card">
+      <div class="card-header-row">
+        <span class="card-title">📊 7-Day Memory & Watch History</span>
+        <span style="font-size:0.75rem; color:var(--ring-green);" id="weeklyAvgText">Avg: 0%</span>
+      </div>
+      <div id="sevenDayHistoryList" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+
+    <div class="ios-card">
+      <div class="card-header-row">
+        <span class="card-title">⌚ Apple Watch & Health URL Bridge</span>
+      </div>
+      <p style="font-size:0.75rem; color:var(--muted); line-height:1.4;">
+        Run an iPhone Shortcut opening your URL with:<br>
+        <code>?steps=7500&activecal=520&exmin=45&sleep=7.5&workout=Strength</code>
+      </p>
+    </div>
+
+    <div class="ios-card">
+      <div class="card-header-row">
+        <span class="card-title">🔄 Monthly Plan Updater (Multi-Year Use)</span>
+      </div>
+      <textarea id="monthlyJsonBox" class="code-box" placeholder="Paste monthly workout JSON update here..."></textarea>
+      <div class="quick-btn-row" style="margin-top:8px;">
+        <button class="ios-btn" style="background:var(--ios-blue);" onclick="importMonthlyPlan()">Update Monthly Plan</button>
+        <button class="ios-btn" onclick="exportBackup()">Copy Full Backup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM iOS TAB BAR (5 TABS) -->
+  <nav class="ios-tabbar">
+    <button class="tab-item active" onclick="switchScreen('screen-summary', 'Summary', this)">
+      <span class="tab-icon">⭕</span>
+      <span>Summary</span>
+    </button>
+    <button class="tab-item" onclick="switchScreen('screen-gym', 'Pro Splits (3/4/5d)', this)">
+      <span class="tab-icon">🏋️‍♂️</span>
+      <span>Workouts</span>
+    </button>
+    <button class="tab-item" onclick="switchScreen('screen-prep', 'Batch & Rescues', this)">
+      <span class="tab-icon">🍱</span>
+      <span>Meal Prep</span>
+    </button>
+    <button class="tab-item" onclick="switchScreen('screen-sleep', 'Sleep & Metro OS', this)">
+      <span class="tab-icon">🌙</span>
+      <span>Sleep/Rehab</span>
+    </button>
+    <button class="tab-item" onclick="switchScreen('screen-system', 'Labs & 7-Day', this)">
+      <span class="tab-icon">🩸</span>
+      <span>Labs & 7d</span>
+    </button>
+  </nav>
+
+<script>
+  const modeNames = {
+    morning: "Work 6:30 AM Gym",
+    late_evening_gym: "Woke Late → Eve Gym",
+    slept_in_rest: "Rest / No Gym Today",
+    emergency_no_prep: "Zero-Cook Rescue Day",
+    boxing_day: "Boxing Day",
+    saturday_10am: "Sat 10 AM Wake",
+    sunday_11am: "Sun 11 AM Sleep-In"
+  };
+
+  const situationsData = {
+    normal: {
+      advice: "✅ <strong>Normal Day:</strong> Follow your scheduled meals below, keep caffeine before 4:00 PM, stay at max 1 banana + 2 dates/day, and hit your 8 glasses of water.",
+      autoMode: null
+    },
+    morning_sex: {
+      advice: "❤️ <strong>Had Sex First Thing in the Morning:</strong> Zero muscle or testosterone loss! Drink 400ml water + 5g Creatine + 1 Banana + ⅓ scoop Whey, wait 25–30 mins while showering so post-orgasm relaxation clears, then go lift normally. (If short on time before metro, shift gym to tonight).",
+      autoMode: "morning"
+    },
+    slept_late: {
+      advice: "🥱 <strong>Slept Late (1–2 AM) & Exhausted:</strong> Do NOT force heavy legs on ≤6 hours of sleep—that spikes cortisol and inflames your right knee & left neck. Sleep till 8:30–9 AM, switch to Rest Day below, hit 135g protein, and go to bed at 10:45 PM tonight.",
+      autoMode: "slept_in_rest"
+    },
+    woke_late: {
+      advice: "⏰ <strong>Woke Up Late (8:30–9:30 AM):</strong> Don't skip morning fuel! Drink 1 scoop Whey in unsweetened almond milk + 1 banana before the metro, eat 2 boiled eggs at 10 AM at your desk (with D3 & Joint Vibrance), and train tonight—or use the 25-Min Express workout.",
+      autoMode: "late_evening_gym"
+    },
+    missed_gym_tired: {
+      advice: "🪫 <strong>Missed Gym / Super Tired / Worked Late:</strong> Skip the gym guilt-free! Muscle grows during recovery. Simply push your weekly split forward by 1 day (e.g., 4-day split becomes 3-day this week). Still check off your 135g protein & water below so today counts!",
+      autoMode: "slept_in_rest"
+    },
+    no_lunch: {
+      advice: "🥗 <strong>Nothing Prepped for Lunch (2:00 PM Rescue):</strong> Grab 1 can Tuna in water (rinse 20s in sink) + Bustanica Power Blend + Golden Day Brown Arabic Bread + ¼ avocado—OR order grilled chicken/shrimp + plain rice + green salad (olive oil & lemon on side, zero mayo/fries).",
+      autoMode: "emergency_no_prep"
+    },
+    no_dinner: {
+      advice: "🌙 <strong>Nothing to Eat for Dinner (10:00 PM Rescue):</strong> Do NOT eat cake, biscuits, or heavy smoked meats/cheeses! Make a 3-minute Chocolate Whey Pudding (1 scoop Whey + almond milk + raw walnuts) + 2 boiled eggs—OR a Paulig Multigrain Wrap with rinsed tuna & greens.",
+      autoMode: "emergency_no_prep"
+    },
+    eating_out: {
+      advice: "🍽️ <strong>Restaurant Dinner w/ Girlfriend:</strong> Order grilled salmon, shrimp, grilled chicken breast, or lean kebab + plain rice + green salad with olive oil & lemon. Drink sparkling water with lemon (zero sugary drinks/desserts) to keep triglycerides dropping below 150.",
+      autoMode: null
+    },
+    feeling_sick: {
+      advice: "🤒 <strong>Sore Throat / Feeling Sick or Run Down:</strong> Zero gym and zero boxing until fully recovered. Drink 2.5–3.0L water, take Vitamin D3, eat warm Chickpea & Tomato Soup + 2 boiled eggs + chicken/rice, and sleep 8.5+ hours tonight.",
+      autoMode: "slept_in_rest"
+    }
+  };
+
+  const mealPlans = {
+    morning: [
+      { id: "m1", time: "6:45 AM", title: "Pre-Gym Fuel + 5g Creatine (1/3 Whey)", pro: 10, cal: 190, desc: "400ml Water + 5g Creatine + 1 Banana (max 1/day) + 1/3 scoop Whey in water before lifting." },
+      { id: "m2", time: "8:45 AM", title: "Post-Gym 2/3 Whey + Joint Vibrance + D3", pro: 22, cal: 290, desc: "Remaining 2/3 Whey + ½ cup Oats in unsweetened almond milk + Joint Vibrance (cold water + lemon) + Vitamin D3.", badge: "1/1 Scoop Whey · Zero Orange Juice" },
+      { id: "m3", time: "10:00 AM", title: "Desk Breakfast: 2 Boiled Eggs + Whole-Grain Bread", pro: 19, cal: 340, desc: "2 whole boiled eggs + 2 slices whole-wheat toast or Golden Day Brown Arabic Bread + ¼ Avocado. Tea at 10:30 AM (no sugar)." },
+      { id: "m4", time: "2:00 PM", title: "Batch-Prepped Lunch + Bustanica Greens", pro: 48, cal: 690, desc: "185g Grilled Chicken Breast (or rinsed Canned Tuna + EVOO + Lemon) + 1.5 cups Rice + Bustanica Power Blend. Unsweetened coffee before 4 PM!" },
+      { id: "m5", time: "5:30 PM", title: "Triglyceride-Safe Desk Snack (No Caffeine)", pro: 12, cal: 350, desc: "Plain Greek Yogurt + Raw Unsalted Walnuts (OR 1–2 Medjool Dates stuffed with walnuts / 85% dark chocolate)." },
+      { id: "m6", time: "10:00 PM", title: "Post-Metro Clean Protein Dinner", pro: 36, cal: 510, desc: "170g Cooked Shrimp or Grilled Chicken + Paulig Multigrain Wrap or Chickpea & Tomato Soup + Bustanica greens." }
+    ],
+    late_evening_gym: [
+      { id: "m1", time: "8:30 AM", title: "Fast Morning Eggs + Vitamin D3 + Joint Vibrance", pro: 24, cal: 380, desc: "400ml Water + 2 Whole Boiled Eggs + Golden Day Brown Arabic Bread + Vitamin D3 + Joint Vibrance (cold water & lemon, not empty stomach!)." },
+      { id: "m2", time: "2:00 PM", title: "Batch Chicken/Tuna + Greens + Coffee", pro: 48, cal: 690, desc: "185g Grilled Chicken or Rinsed Tuna (olive oil & lemon) + Rice + Bustanica Power Blend. Last coffee before 4:00 PM!" },
+      { id: "m3", time: "5:30 PM", title: "Pre-Gym Fuel + 5g Creatine (No Caffeine)", pro: 12, cal: 360, desc: "5g Creatine + 1 Banana + Raw Unsalted Walnuts / Brown Rice Cakes with unsalted nut butter." },
+      { id: "m4", time: "9:45 PM", title: "Post-Gym 1 Scoop Whey + Batch Dinner", pro: 54, cal: 680, desc: "1 Scoop Whey in unsweetened almond milk + 170g Chicken/Shrimp + Rice & Bustanica greens.", badge: "1/1 Scoop Whey · Zero Added Sugar" }
+    ],
+    slept_in_rest: [
+      { id: "m1", time: "10:00 AM", title: "2 Boiled Eggs + Brown Arabic Bread + D3 + Joint Vibrance", pro: 24, cal: 390, desc: "5g Creatine + 2 Boiled Eggs + Golden Day Brown Bread + Avocado + Vitamin D3 + Joint Vibrance (cold water/lemon). Unsweetened tea at 10:30 AM." },
+      { id: "m2", time: "2:00 PM", title: "Batch Chicken or Rinsed Tuna + Bustanica Greens", pro: 48, cal: 680, desc: "185g Chicken Breast or Rinsed Tuna + Olive Oil/Lemon + Rice + Bustanica Power Blend. Last coffee before 4:00 PM." },
+      { id: "m3", time: "5:30 PM", title: "Chocolate Whey Pudding + Walnuts", pro: 34, cal: 380, desc: "Mix 1 Scoop Chocolate Whey into a thick pudding with unsweetened almond milk + raw walnuts (or 1–2 Medjool dates).", badge: "1/1 Scoop Whey · Fructose Controlled" },
+      { id: "m4", time: "10:00 PM", title: "Post-Metro Light Protein & Fiber Dinner", pro: 36, cal: 490, desc: "170g Shrimp or Chicken + Chickpea & Tomato Soup or Paulig Multigrain Wrap + greens." }
+    ],
+    emergency_no_prep: [
+      { id: "m1", time: "MORNING", title: "Quick 2 Boiled Eggs + Brown Bread + D3 + Joint Vibrance", pro: 22, cal: 370, desc: "5g Creatine + 2 Eggs + Golden Day Brown Bread (or 1–2 thin slices smoked turkey/cheese before 2 PM w/ greens) + Vitamin D3 + Joint Vibrance." },
+      { id: "m2", time: "2:00 PM RESCUE", title: "Zero-Cook Rinsed Tuna OR Grilled Delivery Bowl", pro: 46, cal: 660, desc: "Supermarket: 1 can Tuna in water (rinsed 20s) + EVOO + Lemon + Bustanica greens + Brown Bread. OR Order: Grilled chicken/shrimp + plain rice + green salad (no mayo/fries)." },
+      { id: "m3", time: "5:30 PM", title: "Desk Rescue Snack (No Caffeine)", pro: 14, cal: 350, desc: "Plain Greek Yogurt + Raw Walnuts OR Brown Rice Cakes + Unsalted Nut Butter + 1 Banana." },
+      { id: "m4", time: "10:00 PM RESCUE", title: "3-Min Whey Pudding + Eggs OR Multigrain Tuna Wrap", pro: 52, cal: 620, desc: "1 Scoop Chocolate Whey mixed thick with almond milk + 2 Boiled Eggs + Walnuts—OR Paulig Multigrain Wrap + Rinsed Tuna + Chickpea & Tomato Soup.", badge: "Zero-Cook · 134g Protein Hit!" }
+    ],
+    boxing_day: [
+      { id: "m1", time: "Morning", title: "2 Eggs + Oats/Multigrain Bread + D3 + Joint Vibrance", pro: 26, cal: 460, desc: "5g Creatine + 2 Boiled Eggs + Whole-Grain Bread/Oats + Vitamin D3 + Joint Vibrance (cold water/lemon)." },
+      { id: "m2", time: "2:00 PM", title: "High-Fiber Carb Lunch + Bustanica Greens", pro: 48, cal: 760, desc: "185g Grilled Chicken + 1.5 cups Rice + Bustanica Power Blend. Last coffee before 4:00 PM." },
+      { id: "m3", time: "Pre-Box", title: "1 Banana + 2 Medjool Dates w/ Walnuts", pro: 8, cal: 320, desc: "Clean natural pre-boxing energy (stays within your 1 banana + 2 dates cap)." },
+      { id: "m4", time: "Post-Box", title: "1 Scoop Whey + Oats & Almond Milk Bowl", pro: 38, cal: 610, desc: "1 Scoop Whey + Unsweetened Almond Milk + 1 Cup Oats + Unsalted Nut Butter + Chicken/Shrimp dinner.", badge: "Replaces Boxing Burn · Zero Sugar" }
+    ],
+    saturday_10am: [
+      { id: "m1", time: "10:30 AM", title: "Clean Saturday Brunch + D3 + Joint Vibrance", pro: 32, cal: 540, desc: "5g Creatine + 2 Boiled Eggs + 2 Slices Whole-Wheat Toast/Brown Arabic Bread + ½ Avocado + 1 Banana + Vitamin D3 + Joint Vibrance (cold water/lemon)." },
+      { id: "m2", time: "2:15 PM", title: "Post-Gym 1 Scoop Whey Isolate", pro: 26, cal: 150, desc: "1 Scoop Whey in cold water or unsweetened almond milk right after lifting.", badge: "1/1 Scoop Whey Used Today" },
+      { id: "m3", time: "4:00 PM", title: "Omega-3 Salmon/Shrimp Lunch + Bustanica Greens", pro: 48, cal: 740, desc: "185g Salmon, Shrimp, or Chicken + Rice + Bustanica Power Blend (lettuce, spinach, kale)." },
+      { id: "m4", time: "9:30 PM", title: "Clean Saturday Dinner (Sleep Till 11 AM!)", pro: 36, cal: 520, desc: "170g Chicken/Shrimp + Paulig Multigrain Wrap or Chickpea & Tomato Soup + 85% Dark Chocolate & Walnuts." }
+    ],
+    sunday_11am: [
+      { id: "m1", time: "11:15 AM", title: "11 AM Light Primer + D3 + Joint Vibrance", pro: 36, cal: 370, desc: "5g Creatine + 1 Scoop Whey (in almond milk/water) + 2 Boiled Eggs + Vitamin D3 + Joint Vibrance (lemon water). Keeps appetite ready for 2 PM!", badge: "1/1 Scoop Whey Used Today" },
+      { id: "m2", time: "2:00 PM", title: "Sunday Salmon/Shrimp Feast w/ Girlfriend", pro: 48, cal: 760, desc: "Salmon or Shrimp with Rice + Big Salad (olive oil & lemon, no salty store dressings). Omega-3s directly drop your 177 mg/dL triglycerides!" },
+      { id: "m3", time: "6:00 PM", title: "Afternoon Walk + Greek Yogurt & Walnuts", pro: 16, cal: 310, desc: "Plain Greek Yogurt + Raw Unsalted Walnuts + 1–2 Medjool Dates (no coffee after 4 PM!)." },
+      { id: "m4", time: "9:30 PM", title: "Sunday Night Batch-Prepped Dinner", pro: 38, cal: 520, desc: "170g Batch Chicken Breast + Brown Arabic Bread/Rice + Bustanica Power Blend." }
+    ]
+  };
+
+  const batchPrepChecklist = [
+    { id: "bp1", time: "STEP 1 · 15 MIN", title: "Batch-Cook 2 Packs Fresh Chicken Breast (~1.0 kg = 6 Meals)", desc: "Buy 2 packs of Fresh Chicken Breast Fillet (5 smaller fillets per pack). Season with lemon juice, black pepper, garlic powder, turmeric, and olive oil—ZERO extra salt! Grill or air-fry all at once into 6 meal boxes (~165–185g raw each)." },
+    { id: "bp2", time: "STEP 2 · 10 MIN", title: "Boil 6 Eggs in One Pot (Covers 3 Breakfasts)", desc: "Boil 6 eggs for 9 minutes, cool in ice water, and store unpeeled in the fridge. Grab 2 every morning with Golden Day Brown Arabic Bread or whole-wheat toast + Vitamin D3." },
+    { id: "bp3", time: "STEP 3 · 15 MIN", title: "Cook 4 Cups Dry Rice + Stock Rinsed Tuna Cans", desc: "Cook 3 days of rice in one pot. Keep 3 cans of Tuna in Water at work/home—always rinse in a strainer for 20 seconds to strip excess sodium, then dress with extra-virgin olive oil + fresh lemon." },
+    { id: "bp4", time: "STEP 4 · 5 MIN", title: "Pre-Portion 3 Desk Snack Boxes (Triglyceride Shield)", desc: "Pack 3 small boxes with Raw Unsalted Walnuts + 2 squares 85%+ Dark Chocolate (or 2 Medjool Dates) + keep Bustanica Power Blend (lettuce, spinach, kale) ready to grab." },
+    { id: "bp5", time: "EMERGENCY BACKUP", title: "Zero-Cook Supermarket / Office Rescue Kit", desc: "If you miss prep day: Canned Tuna in Water (rinsed) + Paulig Multigrain Wraps + Bustanica Greens + Chickpea & Tomato Soup + Greek Yogurt + 1 Scoop Whey = 135g protein in 3 minutes with zero cooking!" }
+  ];
+
+  const defaultSplits = {
+    "3day": {
+      label: "3-Day Pro Split",
+      days: [
+        {
+          id: "d3_1",
+          tabName: "Day 1: Legs & Shoulders",
+          exercises: [
+            { id: "e1", name: "1. Right Knee 2×45s Wall Sit + Hip Unlocker", sets: "4 Min Warm-Up", note: "Numbs right kneecap pain & opens hips from desk/metro." },
+            { id: "e2", name: "2. Leg Press (Feet High & Shoulder-Width)", sets: "4 × 8–12 Reps", note: "Heavy quad & glute mass with zero bar pressure on your left neck.", wKey: "lp" },
+            { id: "e3", name: "3. Dumbbell Romanian Deadlift (RDL)", sets: "4 × 10–12 Reps", note: "Builds thick hamstrings. Keep shoulders relaxed to protect neck.", wKey: "rdl" },
+            { id: "e4", name: "4. Hip Adductor Machine + Seated Leg Curl", sets: "3 × 12–15 Superset", note: "Adductor adds inner-thigh width; Leg Curl cushions right knee.", wKey: "add" },
+            { id: "e5", name: "5. Seated Calf Raise Machine", sets: "4 × 15–20 Reps", note: "Pads on thighs (zero neck load). 2-sec stretch at bottom.", wKey: "calf" },
+            { id: "e6", name: "6. Chest-Supported Lateral Raises (3D Delts)", sets: "4 × 12–15 Reps", note: "Lean chest on incline bench so your left neck trap cannot spasm!", wKey: "lat" }
+          ]
+        },
+        {
+          id: "d3_2",
+          tabName: "Day 2: Upper Push & Chest/Arms",
+          exercises: [
+            { id: "e1", name: "1. Incline Dumbbell Bench Press (30°)", sets: "4 × 8–10 Reps", note: "Keep head flat against bench pad—never lift head off pad!", wKey: "inc_db" },
+            { id: "e2", name: "2. Machine Chest Press or Weighted Dips", sets: "3 × 10–12 Reps", note: "Controlled 3-second lowering phase for upper-body thickness.", wKey: "chest_m" },
+            { id: "e3", name: "3. High-Incline Seated DB Shoulder Press", sets: "3 × 8–10 Reps", note: "Back fully supported; stops at ear level to protect neck.", wKey: "sh_p" },
+            { id: "e4", name: "4. Cable Flyes (Mid-to-Low)", sets: "3 × 12–15 Reps", note: "Squeeze chest 2 seconds at peak contraction.", wKey: "fly" },
+            { id: "e5", name: "5. Rope Tricep Pushdowns + Overhead Extensions", sets: "4 × 12–15 Reps", note: "Keep elbows pinned to sides for thick horseshoe triceps.", wKey: "tri" },
+            { id: "e6", name: "6. Incline Dumbbell Curl (Long-Head Bicep)", sets: "3 × 10–12 Reps", note: "Head resting back on bench; full stretch on biceps.", wKey: "inc_curl" }
+          ]
+        },
+        {
+          id: "d3_3",
+          tabName: "Day 3: Back Width, Arms & Legs B",
+          exercises: [
+            { id: "e1", name: "1. Wide-Grip Lat Pulldown (V-Taper Width)", sets: "4 × 8–12 Reps", note: "Pull to upper chest (NEVER behind your stiff neck!).", wKey: "lat_pd" },
+            { id: "e2", name: "2. Chest-Supported Machine or DB Row", sets: "4 × 10–12 Reps", note: "Chest pad supports torso so lower back & neck stay 100% safe.", wKey: "cs_row" },
+            { id: "e3", name: "3. Single-Leg Press or DB Split Squat", sets: "3 × 10–12 / Leg", note: "Vertical shin angle on right leg to keep right knee pain-free.", wKey: "sl_lp" },
+            { id: "e4", name: "4. Pain-Free Top-30° Leg Extension + Adductor", sets: "3 × 15 Reps", note: "Hold top squeeze for 2 seconds to thicken inner VMO teardrop.", wKey: "leg_ext" },
+            { id: "e5", name: "5. Preacher Curl + Hammer Curl (Thick Arms)", sets: "4 × 10–12 Reps", note: "Preacher pad locks shoulders down so your left neck never strains.", wKey: "preach" },
+            { id: "e6", name: "6. Seated Calf Raise + Hanging Knee Raises", sets: "4 × 15 Reps", note: "Second weekly calf hit + lower abs.", wKey: "calf2" }
+          ]
         }
-
-        // Initialize Firebase
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-        let currentUser = null;
-        let weightChartInstance = null;
-
-        // --- APP DATA ---
-        const schedule = { 1: "Upper A", 2: "Lower A", 3: "Rest / Cardio", 4: "Upper B", 5: "Lower B", 6: "Rest / Cardio", 0: "Rest" };
-        
-        const mealPlanData = [
-            { time: "8:00 AM", meal: "Post-Workout", details: "1.5 cups oats, 1 scoop whey, 2 whole eggs, 1 banana, 5g Creatine" },
-            { time: "1:00 PM", meal: "Lunch", details: "200g chicken breast, 1.5 cups brown rice, 1 cup veggies, 1 tbsp olive oil" },
-            { time: "4:00 PM", meal: "Snack", details: "1 cup Greek yogurt, 30g almonds" },
-            { time: "7:00 PM", meal: "Dinner", details: "200g lean beef (or 1.5 cups lentils), 1 large sweet potato, side salad" }
-        ];
-
-        const workoutData = {
-            upperA: [
-                { name: "Dumbbell Bench Press", sets: 3, reps: "8-12", rest: "90s", img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&h=250&fit=crop" },
-                { name: "Shoulder Press", sets: 3, reps: "10-15", rest: "60s", img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400&h=250&fit=crop" },
-                { name: "Incline DB Press", sets: 3, reps: "10-15", rest: "60s", img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&h=250&fit=crop" },
-                { name: "Lateral Raises", sets: 3, reps: "12-20", rest: "60s", img: "https://images.unsplash.com/photo-1598971484521-ea2179a941f6?w=400&h=250&fit=crop" },
-                { name: "Triceps Pushdowns", sets: 3, reps: "12-15", rest: "60s", img: "https://images.unsplash.com/photo-1581009137042-c552e485697a?w=400&h=250&fit=crop" },
-                { name: "Push-ups", sets: 2, reps: "AMRAP", rest: "60s", img: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&h=250&fit=crop" }
-            ],
-            lowerA: [
-                { name: "Goblet Squats", sets: 4, reps: "8-12", rest: "90s", img: "https://images.unsplash.com/photo-1566241440091-ec10de8db2e1?w=400&h=250&fit=crop" },
-                { name: "Walking Lunges", sets: 3, reps: "10-15/leg", rest: "90s", img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&h=250&fit=crop" },
-                { name: "Leg Press", sets: 3, reps: "10-15", rest: "90s", img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400&h=250&fit=crop" },
-                { name: "Leg Extensions", sets: 3, reps: "12-20", rest: "60s", img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&h=250&fit=crop" },
-                { name: "Calf Raises", sets: 4, reps: "15-20", rest: "45s", img: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&h=250&fit=crop" }
-            ],
-            upperB: [
-                { name: "Pull-ups", sets: 3, reps: "AMRAP/8-12", rest: "90s", img: "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=400&h=250&fit=crop" },
-                { name: "Dumbbell Rows", sets: 3, reps: "8-12", rest: "90s", img: "https://images.unsplash.com/photo-1581009137042-c552e485697a?w=400&h=250&fit=crop" },
-                { name: "Seated Rows", sets: 3, reps: "10-15", rest: "60s", img: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&h=250&fit=crop" },
-                { name: "Face Pulls", sets: 3, reps: "15-20", rest: "60s", img: "https://images.unsplash.com/photo-1598971484521-ea2179a941f6?w=400&h=250&fit=crop" },
-                { name: "Bicep Curls", sets: 3, reps: "10-15", rest: "60s", img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400&h=250&fit=crop" },
-                { name: "Hammer Curls", sets: 3, reps: "12-15", rest: "60s", img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&h=250&fit=crop" }
-            ],
-            lowerB: [
-                { name: "Dumbbell RDLs", sets: 4, reps: "10-15", rest: "90s", img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&h=250&fit=crop" },
-                { name: "Bulgarian Squats", sets: 3, reps: "10-12/leg", rest: "90s", img: "https://images.unsplash.com/photo-1566241440091-ec10de8db2e1?w=400&h=250&fit=crop" },
-                { name: "Lying Leg Curls", sets: 3, reps: "12-15", rest: "60s", img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&h=250&fit=crop" },
-                { name: "Glute Bridges", sets: 3, reps: "15-20", rest: "60s", img: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&h=250&fit=crop" },
-                { name: "Seated Calf Raises", sets: 4, reps: "15-20", rest: "45s", img: "https://images.unsplash.com/photo-1581009137042-c552e485697a?w=400&h=250&fit=crop" }
-            ]
-        };
-
-        const healthData = {
-            warmup: ["Jumping Jacks (60s)", "Arm Circles (30s)", "Leg Swings (10/leg)", "Bodyweight Squats (15x)", "Inchworms (8x)"],
-            cooldown: ["Hamstring Stretch (30s/leg)", "Hip Flexor Stretch (30s/leg)", "Glute Stretch (30s/leg)", "Chest Stretch (30s)"]
-        };
-
-        const checklistItemsDef = [
-            { id: "elixir", text: "Drank Morning Elixir (Turmeric/Lemon)" },
-            { id: "calories", text: "Met Calorie Target (3,600)" },
-            { id: "protein", text: "Met Protein Target (146g)" },
-            { id: "workout", text: "Completed Training/Cardio" }
-        ];
-
-        // --- UI FUNCTIONS ---
-        function initTabs() {
-            const tabs = document.querySelectorAll('.tab');
-            const contents = document.querySelectorAll('.content');
-            tabs.forEach(tab => {
-                tab.addEventListener('click', () => {
-                    tabs.forEach(t => { t.classList.remove('tab-active'); t.classList.add('tab-inactive'); });
-                    tab.classList.remove('tab-inactive'); tab.classList.add('tab-active');
-                    contents.forEach(c => c.classList.add('hidden'));
-                    document.getElementById(`${tab.dataset.tab}-content`).classList.remove('hidden');
-                });
-            });
+      ]
+    },
+    "4day": {
+      label: "4-Day Pro Upper/Lower",
+      days: [
+        {
+          id: "d4_1",
+          tabName: "Day 1: Lower Mass A (Quads/Calves)",
+          exercises: [
+            { id: "e1", name: "1. Right Knee 2×45s Wall Sit + Glute Bridges", sets: "4 Min Warm-Up", note: "Mandatory patellar analgesic warm-up before heavy pressing." },
+            { id: "e2", name: "2. Heavy Leg Press (Feet Shoulder-Width)", sets: "4 × 8–10 Reps", note: "Primary mass builder. Keep head & neck relaxed on backrest.", wKey: "lp" },
+            { id: "e3", name: "3. Hack Squat or Smith Squat (Feet Forward)", sets: "3 × 10–12 Reps", note: "Placing feet slightly forward shifts load to quads/glutes without knee shear.", wKey: "hack" },
+            { id: "e4", name: "4. Lying or Seated Leg Curl", sets: "4 × 10–12 Reps", note: "Balances knee joint tension and builds hamstring sweep.", wKey: "curl" },
+            { id: "e5", name: "5. Hip Adductor Machine (Inner Thigh Mass)", sets: "4 × 12–15 Reps", note: "Adds immediate frontal width to thin legs.", wKey: "add" },
+            { id: "e6", name: "6. Seated Calf Raise (2s Pause at Bottom)", sets: "4 × 15–20 Reps", note: "Builds soleus width with zero shoulder/neck compression.", wKey: "calf" }
+          ]
+        },
+        {
+          id: "d4_2",
+          tabName: "Day 2: Upper Mass A (Chest/Back/Arms)",
+          exercises: [
+            { id: "e1", name: "1. Incline Dumbbell Press (Upper Chest Shelf)", sets: "4 × 8–10 Reps", note: "Head flat on bench; full stretch at bottom.", wKey: "inc_db" },
+            { id: "e2", name: "2. Chest-Supported T-Bar or DB Row", sets: "4 × 8–12 Reps", note: "Thickens mid-back without pulling on your cervical spine.", wKey: "cs_row" },
+            { id: "e3", name: "3. Flat Machine Chest Press", sets: "3 × 10–12 Reps", note: "Safe failure pushing for pectoral thickness.", wKey: "chest_m" },
+            { id: "e4", name: "4. Neutral-Grip Lat Pulldown", sets: "3 × 10–12 Reps", note: "Drive elbows down to hips for wide lats.", wKey: "lat_pd" },
+            { id: "e5", name: "5. Chest-Supported Lateral Raises", sets: "4 × 12–15 Reps", note: "Isolates side delts while keeping left upper trap quiet.", wKey: "lat" },
+            { id: "e6", name: "6. Preacher Bicep Curl + Cable Tricep Pushdown", sets: "3 × 10–12 Superset", note: "Arm pump finisher with zero neck tension.", wKey: "preach" }
+          ]
+        },
+        {
+          id: "d4_3",
+          tabName: "Day 3: Lower Mass B (Hamstrings/Glutes/VMO)",
+          exercises: [
+            { id: "e1", name: "1. Right Knee 2×45s Wall Sit + Hip Flexor Stretch", sets: "4 Min Warm-Up", note: "Unlocks 12-hour desk stiffness." },
+            { id: "e2", name: "2. Dumbbell Romanian Deadlift (RDL)", sets: "4 × 8–12 Reps", note: "Heavy posterior chain builder for side-profile leg thickness.", wKey: "rdl" },
+            { id: "e3", name: "3. High-Foot Leg Press (Glute & Hamstring Bias)", sets: "4 × 12–15 Reps", note: "High foot placement = minimal right knee bend, huge thigh drive.", wKey: "lp_high" },
+            { id: "e4", name: "4. Top-30° Leg Extension (2-Sec VMO Hold)", sets: "3 × 15 Reps", note: "Builds inner knee teardrop muscle to permanently fix right knee tracking.", wKey: "leg_ext" },
+            { id: "e5", name: "5. Hip Adductor + Hip Abductor Superset", sets: "3 × 15 Reps", note: "3D upper-thigh circumference + outer hip stability for walking.", wKey: "add" },
+            { id: "e6", name: "6. Leg Press Toe Press + Seated Calf Raise", sets: "4 × 15–20 Reps", note: "Hits both gastrocnemius & soleus without shoulder pads.", wKey: "calf2" }
+          ]
+        },
+        {
+          id: "d4_4",
+          tabName: "Day 4: Upper Mass B (Shoulders/Width/Arms)",
+          exercises: [
+            { id: "e1", name: "1. Seated Back-Supported DB Shoulder Press", sets: "4 × 8–10 Reps", note: "Builds broad shoulders; keep head resting on pad.", wKey: "sh_p" },
+            { id: "e2", name: "2. Wide Lat Pulldown or Pull-Ups", sets: "4 × 8–12 Reps", note: "V-taper back width.", wKey: "lat_pd" },
+            { id: "e3", name: "3. Incline Cable Flyes + Pec Deck", sets: "3 × 12–15 Reps", note: "Inner & upper chest fullness.", wKey: "fly" },
+            { id: "e4", name: "4. Seated Cable Row (Pause at Chest)", sets: "3 × 10–12 Reps", note: "Keep shoulders depressed away from ears.", wKey: "cab_row" },
+            { id: "e5", name: "5. Incline DB Curl + Hammer Curl", sets: "4 × 10–12 Reps", note: "Full bicep peak & forearm thickness.", wKey: "inc_curl" },
+            { id: "e6", name: "6. Overhead Cable Tricep Extension + Dips", sets: "4 × 12 Reps", note: "Long-head tricep mass.", wKey: "tri" }
+          ]
         }
-
-        function renderStaticData() {
-            // Date
-            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-US', options);
-            
-            // Today's Workout
-            document.getElementById('today-workout').textContent = schedule[new Date().getDay()];
-
-            // Meals
-            const mealBody = document.getElementById('meal-plan-body');
-            mealPlanData.forEach(m => {
-                mealBody.innerHTML += `
-                    <tr class="border-b border-gray-800 hover:bg-[#111111] transition">
-                        <td class="py-3 pr-2 font-bold whitespace-nowrap">${m.time}</td>
-                        <td class="py-3 px-2 text-white font-medium">${m.meal}</td>
-                        <td class="py-3 pl-2 text-gray-400">${m.details}</td>
-                    </tr>`;
-            });
-
-            // Warmup/Cooldown
-            document.getElementById('warmup-list').innerHTML = healthData.warmup.map(i => `<li>- ${i}</li>`).join('');
-            document.getElementById('cooldown-list').innerHTML = healthData.cooldown.map(i => `<li>- ${i}</li>`).join('');
-
-            // Macros Chart
-            const macroCtx = document.getElementById('macroChart').getContext('2d');
-            new Chart(macroCtx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Protein', 'Carbs', 'Fats'],
-                    datasets: [{
-                        data: [584, 2116, 900], // Calories per macro
-                        backgroundColor: ['#FFFFFF', '#555555', '#222222'],
-                        borderColor: '#000000', borderWidth: 2
-                    }]
-                },
-                options: {
-                    responsive: true, maintainAspectRatio: false,
-                    plugins: { legend: { position: 'right', labels: { color: '#FFF' } } }
-                }
-            });
+      ]
+    },
+    "5day": {
+      label: "5-Day Max Hypertrophy",
+      days: [
+        {
+          id: "d5_1",
+          tabName: "Day 1: Heavy Quads & Adductors",
+          exercises: [
+            { id: "e1", name: "1. 2×45s Right Knee Wall Sit + Glute Activation", sets: "4 Min Warm-Up", note: "Prepares patellar tendon." },
+            { id: "e2", name: "2. Leg Press (Heavy Pyramid Sets)", sets: "5 × 8–12 Reps", note: "Main quad & thigh builder.", wKey: "lp" },
+            { id: "e3", name: "3. Hip Adductor Machine (Inner Thigh)", sets: "4 × 12–15 Reps", note: "Front-view leg thickness.", wKey: "add" },
+            { id: "e4", name: "4. Top-30° VMO Leg Extension", sets: "4 × 15 Reps", note: "2-second hold at top for inner quad.", wKey: "leg_ext" },
+            { id: "e5", name: "5. Seated Calf Raise", sets: "5 × 15–20 Reps", note: "Thickens lower leg.", wKey: "calf" }
+          ]
+        },
+        {
+          id: "d5_2",
+          tabName: "Day 2: Chest & Triceps Mass",
+          exercises: [
+            { id: "e1", name: "1. Incline Dumbbell Press", sets: "4 × 8–10 Reps", note: "Upper chest mass.", wKey: "inc_db" },
+            { id: "e2", name: "2. Flat Machine Chest Press", sets: "4 × 10–12 Reps", note: "Mid-chest thickness.", wKey: "chest_m" },
+            { id: "e3", name: "3. Cable Chest Flyes", sets: "3 × 12–15 Reps", note: "Deep stretch & squeeze.", wKey: "fly" },
+            { id: "e4", name: "4. Rope Pushdowns + Overhead Tricep Extension", sets: "5 × 12–15 Reps", note: "Complete tricep volume.", wKey: "tri" }
+          ]
+        },
+        {
+          id: "d5_3",
+          tabName: "Day 3: Back Width & Biceps",
+          exercises: [
+            { id: "e1", name: "1. Wide-Grip Lat Pulldown", sets: "4 × 8–12 Reps", note: "Upper lats.", wKey: "lat_pd" },
+            { id: "e2", name: "2. Chest-Supported Machine Row", sets: "4 × 10–12 Reps", note: "Zero neck or lower-back strain.", wKey: "cs_row" },
+            { id: "e3", name: "3. Single-Arm Dumbbell Row", sets: "3 × 10–12 Reps", note: "Deep lat stretch.", wKey: "cab_row" },
+            { id: "e4", name: "4. Preacher Curl + Incline DB Curl", sets: "5 × 10–12 Reps", note: "Bicep peak & width.", wKey: "preach" }
+          ]
+        },
+        {
+          id: "d5_4",
+          tabName: "Day 4: Hamstrings, Glutes & Calves B",
+          exercises: [
+            { id: "e1", name: "1. 2×45s Wall Sit + Hip Flexor Stretch", sets: "4 Min Warm-Up", note: "Unlocks desk hips." },
+            { id: "e2", name: "2. Dumbbell Romanian Deadlift (RDL)", sets: "4 × 8–12 Reps", note: "Hamstring & glute thickness.", wKey: "rdl" },
+            { id: "e3", name: "3. Seated & Lying Leg Curls", sets: "4 × 12 Reps", note: "Knee-friendly hamstring isolation.", wKey: "curl" },
+            { id: "e4", name: "4. High-Foot Leg Press", sets: "4 × 12–15 Reps", note: "Glute & inner-thigh sweep.", wKey: "lp_high" },
+            { id: "e5", name: "5. Leg Press Toe Press + Seated Calf Raise", sets: "5 × 15–20 Reps", note: "Double calf volume.", wKey: "calf2" }
+          ]
+        },
+        {
+          id: "d5_5",
+          tabName: "Day 5: 3D Shoulders, Arms & Core",
+          exercises: [
+            { id: "e1", name: "1. Back-Supported Seated DB Press", sets: "4 × 8–10 Reps", note: "Shoulder mass.", wKey: "sh_p" },
+            { id: "e2", name: "2. Chest-Supported DB Lateral Raises", sets: "4 × 15 Reps", note: "Side delt width without neck trap spasm.", wKey: "lat" },
+            { id: "e3", name: "3. Reverse Pec Deck (Rear Delts & Posture)", sets: "4 × 15 Reps", note: "Fixes 12-hour laptop posture!", wKey: "rear_d" },
+            { id: "e4", name: "4. Hammer Curls + Dips Superset", sets: "4 × 12 Reps", note: "Arm thickness finisher.", wKey: "inc_curl" }
+          ]
         }
+      ]
+    }
+  };
 
-        function renderWorkoutTab(workoutKey) {
-            const container = document.getElementById('workout-details');
-            container.innerHTML = '';
-            
-            // Create a grid layout similar to the requested image
-            const grid = document.createElement('div');
-            grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-4';
-            
-            workoutData[workoutKey].forEach((ex, index) => {
-                grid.innerHTML += `
-                    <div class="bg-[#1C1C1E] rounded-xl border border-gray-800 overflow-hidden flex flex-col shadow-lg transition transform hover:-translate-y-1">
-                        <div class="p-3 border-b border-gray-800 flex items-start gap-4">
-                            <span class="text-3xl font-black text-white">${index + 1}</span>
-                            <h4 class="font-bold text-[#F6AD55] uppercase tracking-wide text-lg leading-tight mt-1">${ex.name}</h4>
-                        </div>
-                        <div class="h-40 w-full bg-black relative border-b border-gray-800">
-                            <img src="${ex.img}" alt="${ex.name}" class="w-full h-full object-cover opacity-70 mix-blend-luminosity hover:mix-blend-normal hover:opacity-100 transition duration-300" />
-                        </div>
-                        <div class="grid grid-cols-3 divide-x divide-gray-800 bg-[#2C2C2E] text-center p-3">
-                            <div>
-                                <p class="text-[10px] text-gray-400 uppercase font-bold tracking-wider mb-1">Sets</p>
-                                <p class="font-black text-white text-xl">${ex.sets}</p>
-                            </div>
-                            <div>
-                                <p class="text-[10px] text-gray-400 uppercase font-bold tracking-wider mb-1">Reps</p>
-                                <p class="font-black text-white text-xl">${ex.reps}</p>
-                            </div>
-                            <div>
-                                <p class="text-[10px] text-gray-400 uppercase font-bold tracking-wider mb-1">Rest</p>
-                                <p class="font-black text-white text-xl">${ex.rest}</p>
-                            </div>
-                        </div>
-                    </div>`;
-            });
-            container.appendChild(grid);
-            lucide.createIcons();
-        }
+  const sleepAndMetroChecklist = [
+    { id: "s1", time: "4:00 PM CUTOFF", title: "Zero Caffeine After 4:00 PM (Protects Deep HGH Sleep)", desc: "Switch to plain water, cinnamon herbal tea, or decaf after 4:00 PM so cortisol drops before bedtime." },
+    { id: "s2", time: "METRO (2× 35 MIN)", title: "Soft-Knee 50/50 Stance + 20 Invisible Calf Raises", desc: "Never lock your right knee straight on the moving train! Keep a 5° micro-bend, hold phone at chest height, and do 20 slow calf raises holding the pole." },
+    { id: "s3", time: "10:15 PM SHOWER", title: "2-Min Warm Water Left-Neck Trigger Release", desc: "Let hot shower water hit your left neck knot, press gently with 2 fingers, and nod chin down-and-right 10 times before bed." },
+    { id: "s4", time: "11:15 PM BEDTIME", title: "Single Orthopedic Pillow Alignment (No Stomach Sleeping!)", desc: "Sleep on your back or right side with one medium pillow supporting your neck curve so your left neck never locks overnight." }
+  ];
 
-        function initWorkoutTabs() {
-            const btns = document.querySelectorAll('.workout-tab');
-            btns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    btns.forEach(b => {
-                        b.classList.remove('btn-primary');
-                        b.classList.add('bg-transparent', 'text-gray-400', 'border-gray-800', 'border');
-                    });
-                    btn.classList.add('btn-primary');
-                    btn.classList.remove('bg-transparent', 'text-gray-400', 'border-gray-800', 'border');
-                    renderWorkoutTab(btn.dataset.workout);
-                });
-            });
-            renderWorkoutTab('upperA'); // Default
-        }
+  function getDateKey(offsetDays = 0) {
+    const d = new Date();
+    d.setDate(d.getDate() + offsetDays);
+    return d.toISOString().split("T")[0];
+  }
 
-        async function authenticateUser() {
-            try {
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-            } catch (error) {
-                console.error("Auth Error:", error);
-                document.getElementById('checklist-loading').innerHTML = `<span class="text-red-500">Auth Error: ${error.message} <br> (Please clear your Safari cache or open in a Private Tab)</span>`;
-            }
-        }
+  let selectedDateKey = getDateKey(0);
+  let db = JSON.parse(localStorage.getItem("iosMassPro_v8_DB") || "{}");
+  let customSplits = JSON.parse(localStorage.getItem("iosMassPro_v8_Splits") || "null") || defaultSplits;
+  let currentSplitFreq = localStorage.getItem("iosMassPro_v8_Freq") || "4day";
+  let currentWorkoutDayIdx = parseInt(localStorage.getItem("iosMassPro_v8_DayIdx") || "0", 10);
+  let isExpressMode = localStorage.getItem("iosMassPro_v8_Express") === "true";
+  let currentBodyWeight = parseFloat(localStorage.getItem("iosMassPro_v8_BW") || "60.0");
+  let currentTG = parseInt(localStorage.getItem("iosMassPro_v8_TG") || "177", 10);
 
-        function getTodayString() {
-            return new Date().toISOString().slice(0, 10);
-        }
+  function ensureDayRecord(dateKey) {
+    if (!db[dateKey]) {
+      const dayOfWeek = new Date(dateKey + "T12:00:00").getDay();
+      let defaultMode = "morning";
+      if (dayOfWeek === 6) defaultMode = "saturday_10am";
+      if (dayOfWeek === 0) defaultMode = "sunday_11am";
 
-        function setupRealtimeChecklist(user) {
-            const container = document.getElementById('daily-checklist');
-            const todayStr = getTodayString();
-            const docRef = doc(db, 'artifacts', appId, 'users', user.uid, 'checklists', todayStr);
+      db[dateKey] = {
+        mode: defaultMode,
+        situation: "normal",
+        mealsDone: {},
+        gymDone: {},
+        sleepDone: {},
+        prepDone: {},
+        water: 0,
+        steps: 0,
+        activeCal: 0,
+        exMin: 0,
+        watchWorkout: "",
+        sleepHours: 7.0,
+        lastWatchSync: ""
+      };
+    }
+    if (!db[dateKey].situation) db[dateKey].situation = "normal";
+    return db[dateKey];
+  }
 
-            onSnapshot(docRef, (docSnap) => {
-                const data = docSnap.exists() ? docSnap.data() : {};
-                container.innerHTML = '';
-                
-                checklistItemsDef.forEach(item => {
-                    const isChecked = data[item.id] || false;
-                    container.innerHTML += `
-                        <div class="checklist-item flex items-center">
-                            <input type="checkbox" id="${item.id}" data-task="${item.id}" class="h-5 w-5 rounded border-gray-600 bg-black cursor-pointer" ${isChecked ? 'checked' : ''}>
-                            <label for="${item.id}" class="ml-3 font-medium text-sm text-gray-300 cursor-pointer select-none">${item.text}</label>
-                        </div>
-                    `;
-                });
+  function saveDB() {
+    localStorage.setItem("iosMassPro_v8_DB", JSON.stringify(db));
+  }
 
-                // Attach listeners
-                container.querySelectorAll('input[type="checkbox"]').forEach(box => {
-                    box.addEventListener('change', async (e) => {
-                        const taskId = e.target.dataset.task;
-                        const state = e.target.checked;
-                        const newData = { ...data, [taskId]: state };
-                        await setDoc(docRef, newData, { merge: true });
-                    });
-                });
-            }, (error) => {
-                console.error("Checklist error:", error);
-                document.getElementById('checklist-loading').innerHTML = `<span class="text-red-500">Database Error: ${error.message}</span>`;
-            });
-        }
+  function checkAppleHealthUrlParams() {
+    const params = new URLSearchParams(window.location.search);
+    const rec = ensureDayRecord(getDateKey(0));
+    let updated = false;
 
-        function setupWeightLogger(user) {
-            const btn = document.getElementById('save-weight-btn');
-            const input = document.getElementById('weight-input');
-            const status = document.getElementById('weight-status');
+    if (params.has("steps")) {
+      const s = parseInt(params.get("steps").replace(/[^0-9]/g, ""), 10);
+      if (!isNaN(s)) { rec.steps = s; updated = true; }
+    }
+    if (params.has("activecal")) {
+      const ac = parseInt(params.get("activecal").replace(/[^0-9]/g, ""), 10);
+      if (!isNaN(ac)) { rec.activeCal = ac; updated = true; }
+    }
+    if (params.has("exmin")) {
+      const em = parseInt(params.get("exmin").replace(/[^0-9]/g, ""), 10);
+      if (!isNaN(em)) { rec.exMin = em; updated = true; }
+    }
+    if (params.has("sleep")) {
+      const sl = parseFloat(params.get("sleep").replace(/[^0-9.]/g, ""));
+      if (!isNaN(sl)) { rec.sleepHours = sl; updated = true; }
+    }
+    if (params.has("workout")) {
+      const wName = params.get("workout");
+      rec.watchWorkout = wName;
+      if (wName.toLowerCase().includes("box")) {
+        rec.mode = "boxing_day";
+      }
+      updated = true;
+    }
 
-            btn.addEventListener('click', async () => {
-                const weightVal = parseFloat(input.value);
-                if (!weightVal || weightVal < 30 || weightVal > 150) return;
+    if (updated) {
+      const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      rec.lastWatchSync = `Synced from Apple Watch at ${nowTime}`;
+      saveDB();
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+  }
 
-                btn.disabled = true;
-                btn.textContent = "Saving...";
-                
-                const todayStr = getTodayString();
-                const docRef = doc(db, 'artifacts', appId, 'users', user.uid, 'weightLogs', todayStr);
-                
-                try {
-                    await setDoc(docRef, { weight: weightVal, date: todayStr }, { merge: true });
-                    input.value = '';
-                    status.classList.remove('hidden');
-                    setTimeout(() => status.classList.add('hidden'), 3000);
-                } catch(e) {
-                    console.error("Error saving weight", e);
-                } finally {
-                    btn.disabled = false;
-                    btn.textContent = "Save";
-                }
-            });
+  function openQuickWatchModal() {
+    const rec = ensureDayRecord(selectedDateKey);
+    const input = prompt(
+      "⌚ Enter Apple Watch & Health stats separated by commas:\nFormat: Steps, Active Calories, Exercise Mins, Sleep Hours\n(Example: 6800, 480, 45, 7.5)",
+      `${rec.steps || 5500}, ${rec.activeCal || 420}, ${rec.exMin || 35}, ${rec.sleepHours || 7.5}`
+    );
+    if (!input) return;
+    const parts = input.split(",").map(s => parseFloat(s.trim()));
+    if (!isNaN(parts[0])) rec.steps = Math.round(parts[0]);
+    if (!isNaN(parts[1])) rec.activeCal = Math.round(parts[1]);
+    if (!isNaN(parts[2])) rec.exMin = Math.round(parts[2]);
+    if (!isNaN(parts[3])) rec.sleepHours = parts[3];
 
-            // Listen for weight updates to draw chart
-            const colRef = collection(db, 'artifacts', appId, 'users', user.uid, 'weightLogs');
-            onSnapshot(colRef, (snapshot) => {
-                let logs = [];
-                snapshot.forEach(doc => logs.push(doc.data()));
-                
-                // Sort in memory (Rule 2)
-                logs.sort((a, b) => a.date.localeCompare(b.date));
-                
-                // Default data if new user
-                if (logs.length === 0) {
-                    logs = [
-                        { date: 'Start', weight: 60 },
-                        { date: 'Target (1mo)', weight: 61.5 },
-                        { date: 'Goal', weight: 75 }
-                    ];
-                }
+    const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    rec.lastWatchSync = `Synced Watch (${rec.exMin}m Ex, ${rec.activeCal} Cal) at ${nowTime}`;
+    saveDB();
+    renderAll();
+  }
 
-                updateChart(logs);
-            }, (err) => console.error("Chart data error", err));
-        }
+  function updateTG() {
+    const val = prompt("Enter latest Fasting Triglyceride lab result (mg/dL) — Goal < 150:", currentTG);
+    if (val !== null) {
+      const num = parseInt(val.replace(/[^0-9]/g, ""), 10);
+      if (!isNaN(num)) {
+        currentTG = num;
+        localStorage.setItem("iosMassPro_v8_TG", num);
+        renderAll();
+      }
+    }
+  }
 
-        function updateChart(logs) {
-            const labels = logs.map(l => l.date.slice(5)); // Just show MM-DD
-            const dataPts = logs.map(l => l.weight);
-            
-            const ctx = document.getElementById('progressChart').getContext('2d');
-            
-            if (weightChartInstance) {
-                weightChartInstance.destroy();
-            }
+  function setSituation(sitKey) {
+    const rec = ensureDayRecord(selectedDateKey);
+    rec.situation = sitKey;
+    const info = situationsData[sitKey];
+    if (info && info.autoMode) {
+      rec.mode = info.autoMode;
+    }
+    saveDB();
+    renderAll();
+  }
 
-            weightChartInstance = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: labels,
-                    datasets: [{
-                        label: 'Bodyweight (kg)',
-                        data: dataPts,
-                        borderColor: '#FFFFFF',
-                        backgroundColor: 'rgba(255,255,255,0.1)',
-                        fill: true,
-                        tension: 0.3,
-                        pointBackgroundColor: '#000',
-                        pointBorderColor: '#FFF',
-                        pointBorderWidth: 2
-                    }]
-                },
-                options: {
-                    responsive: true, maintainAspectRatio: false,
-                    scales: {
-                        y: { 
-                            ticks: { color: '#888' }, 
-                            grid: { color: '#222' } 
-                        },
-                        x: { 
-                            ticks: { color: '#888' }, 
-                            grid: { color: '#222' } 
-                        }
-                    },
-                    plugins: { legend: { display: false } }
-                }
-            });
-        }
+  function calcDayStats(dateKey) {
+    const rec = ensureDayRecord(dateKey);
+    const plan = mealPlans[rec.mode] || mealPlans.morning;
 
-        // --- BOOTSTRAP ---
-        document.addEventListener('DOMContentLoaded', () => {
-            initTabs();
-            renderStaticData();
-            initWorkoutTabs();
-            lucide.createIcons();
-            
-            authenticateUser(); // Start Firebase auth flow
-        });
+    let pro = 0, cal = 0;
+    plan.forEach(m => {
+      if (rec.mealsDone[m.id]) {
+        pro += m.pro;
+        cal += m.cal;
+      }
+    });
 
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                currentUser = user;
-                setupRealtimeChecklist(user);
-                setupWeightLogger(user);
-            }
-        });
+    const extraWatchBurn = Math.max(0, (rec.activeCal || 0) - 450);
+    const dynamicCalTarget = 2400 + extraWatchBurn;
 
-    </script>
+    const activeDays = customSplits[currentSplitFreq].days;
+    const activeDayObj = activeDays[Math.min(currentWorkoutDayIdx, activeDays.length - 1)];
+    const visibleExercises = isExpressMode ? activeDayObj.exercises.slice(0, 3) : activeDayObj.exercises;
+
+    let gymChecked = 0;
+    visibleExercises.forEach(ex => {
+      if (rec.gymDone[activeDayObj.id + "_" + ex.id]) gymChecked++;
+    });
+
+    let sleepRitualChecked = 0;
+    sleepAndMetroChecklist.forEach(s => {
+      if (rec.sleepDone && rec.sleepDone[s.id]) sleepRitualChecked++;
+    });
+
+    const movePct = Math.min(1, pro / 135);
+    const isRest = (rec.mode === "sunday_11am" || rec.mode === "slept_in_rest" || rec.situation === "missed_gym_tired" || rec.situation === "feeling_sick" || rec.situation === "slept_late");
+    const gymRatio = gymChecked / visibleExercises.length;
+    const watchExRatio = Math.min(1, (rec.exMin || 0) / 35);
+    const exPct = isRest ? Math.min(1, (sleepRitualChecked / 3)) : Math.min(1, Math.max(gymRatio, (gymRatio * 0.7 + watchExRatio * 0.3)));
+
+    const waterPct = Math.min(1, rec.water / 8);
+    const walkPct = Math.min(1, rec.steps / 6000);
+    const sleepHrsPct = Math.min(1, (rec.sleepHours || 0) / 7.5);
+    const sleepRitPct = Math.min(1, sleepRitualChecked / 4);
+    const standPct = (waterPct * 0.35) + (walkPct * 0.25) + (sleepHrsPct * 0.25) + (sleepRitPct * 0.15);
+
+    const score = Math.round((movePct * 40) + (exPct * 30) + (standPct * 30));
+
+    return { pro, cal, dynamicCalTarget, gymChecked, totalGym: visibleExercises.length, movePct, exPct, standPct, score, rec };
+  }
+
+  function renderAll() {
+    const stats = calcDayStats(selectedDateKey);
+    const rec = stats.rec;
+
+    const dObj = new Date(selectedDateKey + "T12:00:00");
+    document.getElementById("headerDateText").innerText = dObj.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" }).toUpperCase();
+    document.getElementById("topScoreText").innerText = stats.score + "%";
+    document.getElementById("centerScoreText").innerText = stats.score + "%";
+    document.getElementById("activeSplitBadge").innerText = customSplits[currentSplitFreq].label;
+
+    document.getElementById("watchSyncStatusText").innerText = rec.lastWatchSync || `TG: ${currentTG} mg/dL → Target <150 · Zero added sugar`;
+
+    document.getElementById("ringMove").style.strokeDashoffset = 402.12 * (1 - stats.movePct);
+    document.getElementById("ringExercise").style.strokeDashoffset = 295.31 * (1 - stats.exPct);
+    document.getElementById("ringStand").style.strokeDashoffset = 188.50 * (1 - stats.standPct);
+
+    document.getElementById("statProtein").innerText = `${stats.pro}/135g PRO`;
+    document.getElementById("statCals").innerText = `${stats.cal} / ${stats.dynamicCalTarget} CAL`;
+    document.getElementById("statExercise").innerText = `${stats.gymChecked}/${stats.totalGym} SETS · ${rec.exMin || 0}m`;
+    document.getElementById("statHydration").innerText = `${(rec.water * 0.3).toFixed(1)}L · ${rec.sleepHours || 7}h Sleep`;
+
+    document.getElementById("stepsValueText").innerText = rec.steps.toLocaleString();
+    document.getElementById("watchBurnBig").innerText = `${rec.activeCal || 0} CAL`;
+    document.getElementById("watchWorkoutSub").innerText = rec.watchWorkout ? `Watch: ${rec.watchWorkout} (${rec.exMin || 0}m)` : `${rec.exMin || 0} Exercise Mins`;
+    document.getElementById("waterGlassesBig").innerText = `${rec.water} / 8`;
+    document.getElementById("sleepHoursBig").innerText = `${(rec.sleepHours || 7.0).toFixed(1)} hrs`;
+    document.getElementById("bodyWeightBig").innerText = `${currentBodyWeight.toFixed(1)} kg`;
+    document.getElementById("bodyWeightTop").innerText = `${currentBodyWeight.toFixed(1)} kg`;
+    document.getElementById("tgValueBig").innerText = `${currentTG} mg/dL`;
+
+    document.querySelectorAll(".scenario-chip[data-situation]").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-situation") === rec.situation);
+    });
+    const sitObj = situationsData[rec.situation] || situationsData.normal;
+    document.getElementById("situationAdviceBox").innerHTML = sitObj.advice;
+
+    document.querySelectorAll(".scenario-chip[data-mode]").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-mode") === rec.mode);
+    });
+
+    const container = document.getElementById("checklistContainer");
+    container.innerHTML = "";
+    const plan = mealPlans[rec.mode] || mealPlans.morning;
+    plan.forEach(item => {
+      const done = !!rec.mealsDone[item.id];
+      const div = document.createElement("div");
+      div.className = "check-item" + (done ? " done" : "");
+      div.onclick = () => {
+        rec.mealsDone[item.id] = !rec.mealsDone[item.id];
+        saveDB();
+        renderAll();
+      };
+      div.innerHTML = `
+        <div class="ios-circle-check">✓</div>
+        <div class="check-body">
+          <div class="check-meta">
+            <span>${item.time}</span>
+            <span>+${item.pro}g PRO · ${item.cal} CAL</span>
+          </div>
+          <div class="check-title">${item.title}</div>
+          <div class="check-desc">${item.desc}</div>
+          ${item.badge ? `<span class="liver-badge">🛡️ ${item.badge}</span>` : ""}
+        </div>
+      `;
+      container.appendChild(div);
+    });
+
+    renderWorkoutTab();
+    renderBatchPrepTab();
+    renderSleepTab();
+    renderWeekStrip();
+    renderHistory();
+  }
+
+  function renderWorkoutTab() {
+    const rec = ensureDayRecord(selectedDateKey);
+    document.querySelectorAll(".scenario-chip[data-split]").forEach(b => {
+      b.classList.toggle("active", b.getAttribute("data-split") === currentSplitFreq);
+    });
+
+    document.getElementById("btnFullWorkout").classList.toggle("active", !isExpressMode);
+    document.getElementById("btnExpressWorkout").classList.toggle("active", isExpressMode);
+
+    const daysList = customSplits[currentSplitFreq].days;
+    if (currentWorkoutDayIdx >= daysList.length) currentWorkoutDayIdx = 0;
+
+    const tabsEl = document.getElementById("workoutDayTabs");
+    tabsEl.innerHTML = "";
+    daysList.forEach((d, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "scenario-chip" + (idx === currentWorkoutDayIdx ? " active" : "");
+      btn.innerText = d.tabName;
+      btn.onclick = () => {
+        currentWorkoutDayIdx = idx;
+        localStorage.setItem("iosMassPro_v8_DayIdx", idx);
+        renderAll();
+      };
+      tabsEl.appendChild(btn);
+    });
+
+    const activeDayObj = daysList[currentWorkoutDayIdx];
+    const visibleExercises = isExpressMode ? activeDayObj.exercises.slice(0, 3) : activeDayObj.exercises;
+    const gymContainer = document.getElementById("gymChecklistContainer");
+    gymContainer.innerHTML = "";
+
+    visibleExercises.forEach(ex => {
+      const checkKey = activeDayObj.id + "_" + ex.id;
+      const done = !!rec.gymDone[checkKey];
+      const savedWeight = ex.wKey ? (localStorage.getItem("iosMassW_" + ex.wKey) || "") : "";
+
+      const div = document.createElement("div");
+      div.className = "check-item" + (done ? " done" : "");
+      div.innerHTML = `
+        <div class="ios-circle-check" onclick="toggleGym('${checkKey}')">✓</div>
+        <div class="check-body">
+          <div class="check-meta green-meta" onclick="toggleGym('${checkKey}')">
+            <span>${isExpressMode ? "25-MIN EXPRESS PRIORITY" : "FULL-BODY HYPERTROPHY"}</span>
+            <span>${ex.sets}</span>
+          </div>
+          <div class="check-title" onclick="toggleGym('${checkKey}')">${ex.name}</div>
+          <div class="check-desc" onclick="toggleGym('${checkKey}')">${ex.note}</div>
+          ${ex.wKey ? `<input class="weight-input" type="text" placeholder="Log kg × reps" value="${savedWeight}" oninput="saveWeight('${ex.wKey}', this.value)" />` : ""}
+        </div>
+      `;
+      gymContainer.appendChild(div);
+    });
+  }
+
+  function renderBatchPrepTab() {
+    const rec = ensureDayRecord(selectedDateKey);
+    if (!rec.prepDone) rec.prepDone = {};
+    const container = document.getElementById("batchPrepContainer");
+    container.innerHTML = "";
+
+    batchPrepChecklist.forEach(item => {
+      const done = !!rec.prepDone[item.id];
+      const div = document.createElement("div");
+      div.className = "check-item" + (done ? " done" : "");
+      div.onclick = () => {
+        rec.prepDone[item.id] = !rec.prepDone[item.id];
+        saveDB();
+        renderAll();
+      };
+      div.innerHTML = `
+        <div class="ios-circle-check">✓</div>
+        <div class="check-body">
+          <div class="check-meta cyan-meta">
+            <span>${item.time}</span>
+            <span>3-DAY BATCH & RESCUE</span>
+          </div>
+          <div class="check-title">${item.title}</div>
+          <div class="check-desc">${item.desc}</div>
+        </div>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function renderSleepTab() {
+    const rec = ensureDayRecord(selectedDateKey);
+    if (!rec.sleepDone) rec.sleepDone = {};
+    const container = document.getElementById("sleepChecklistContainer");
+    container.innerHTML = "";
+
+    sleepAndMetroChecklist.forEach(item => {
+      const done = !!rec.sleepDone[item.id];
+      const div = document.createElement("div");
+      div.className = "check-item" + (done ? " done" : "");
+      div.onclick = () => {
+        rec.sleepDone[item.id] = !rec.sleepDone[item.id];
+        saveDB();
+        renderAll();
+      };
+      div.innerHTML = `
+        <div class="ios-circle-check">✓</div>
+        <div class="check-body">
+          <div class="check-meta purple-meta">
+            <span>${item.time}</span>
+            <span>HGH & JOINT RECOVERY</span>
+          </div>
+          <div class="check-title">${item.title}</div>
+          <div class="check-desc">${item.desc}</div>
+        </div>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function renderWeekStrip() {
+    const strip = document.getElementById("weekStrip");
+    strip.innerHTML = "";
+    const letters = ["S", "M", "T", "W", "T", "F", "S"];
+
+    for (let offset = -6; offset <= 0; offset++) {
+      const key = getDateKey(offset);
+      const d = new Date(key + "T12:00:00");
+      const st = calcDayStats(key);
+
+      const col = document.createElement("div");
+      col.className = "day-col" + (key === selectedDateKey ? " selected" : "");
+      col.onclick = () => {
+        selectedDateKey = key;
+        renderAll();
+      };
+
+      const mOff = 88 * (1 - st.movePct);
+      const eOff = 63 * (1 - st.exPct);
+      const sOff = 38 * (1 - st.standPct);
+
+      col.innerHTML = `
+        <span class="day-letter">${letters[d.getDay()]}</span>
+        <div class="mini-ring-wrap">
+          <svg width="34" height="34" viewBox="0 0 34 34">
+            <circle cx="17" cy="17" r="14" stroke="#330916" stroke-width="3.2" fill="none" />
+            <circle cx="17" cy="17" r="10" stroke="#223300" stroke-width="3.2" fill="none" />
+            <circle cx="17" cy="17" r="6" stroke="#003133" stroke-width="3.2" fill="none" />
+            <circle cx="17" cy="17" r="14" stroke="#fa114f" stroke-width="3.2" stroke-linecap="round" fill="none" transform="rotate(-90 17 17)" stroke-dasharray="88" stroke-dashoffset="${mOff}" />
+            <circle cx="17" cy="17" r="10" stroke="#a4ff00" stroke-width="3.2" stroke-linecap="round" fill="none" transform="rotate(-90 17 17)" stroke-dasharray="63" stroke-dashoffset="${eOff}" />
+            <circle cx="17" cy="17" r="6" stroke="#00f5ea" stroke-width="3.2" stroke-linecap="round" fill="none" transform="rotate(-90 17 17)" stroke-dasharray="38" stroke-dashoffset="${sOff}" />
+          </svg>
+        </div>
+      `;
+      strip.appendChild(col);
+    }
+  }
+
+  function renderHistory() {
+    const listEl = document.getElementById("sevenDayHistoryList");
+    listEl.innerHTML = "";
+    let totalScore = 0;
+
+    for (let offset = 0; offset >= -6; offset--) {
+      const key = getDateKey(offset);
+      const st = calcDayStats(key);
+      totalScore += st.score;
+      const d = new Date(key + "T12:00:00");
+      const label = offset === 0 ? "Today" : d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:#000; border-radius:10px; font-size:0.76rem;";
+      row.innerHTML = `
+        <div>
+          <strong>${label}</strong> <span style="color:var(--muted);">(${modeNames[st.rec.mode]})</span>
+          <div style="font-size:0.68rem; color:var(--muted);">${st.pro}g Pro · ⌚ ${st.rec.steps} Steps · ${st.rec.activeCal || 0} Cal · 🛏️ ${st.rec.sleepHours || 7}h</div>
+        </div>
+        <span style="font-weight:800; color:${st.score >= 80 ? 'var(--ring-green)' : 'var(--ring-pink)'};">${st.score}%</span>
+      `;
+      listEl.appendChild(row);
+    }
+
+    document.getElementById("weeklyAvgText").innerText = `7-Day Avg: ${Math.round(totalScore / 7)}%`;
+  }
+
+  function selectSplitFreq(freq) {
+    currentSplitFreq = freq;
+    currentWorkoutDayIdx = 0;
+    localStorage.setItem("iosMassPro_v8_Freq", freq);
+    localStorage.setItem("iosMassPro_v8_DayIdx", "0");
+    renderAll();
+  }
+
+  function toggleExpressMode(val) {
+    isExpressMode = val;
+    localStorage.setItem("iosMassPro_v8_Express", val);
+    renderAll();
+  }
+
+  function changeMode(mode) {
+    const rec = ensureDayRecord(selectedDateKey);
+    rec.mode = mode;
+    saveDB();
+    renderAll();
+  }
+
+  function addWater(delta) {
+    const rec = ensureDayRecord(selectedDateKey);
+    rec.water = Math.max(0, Math.min(10, rec.water + delta));
+    saveDB();
+    renderAll();
+  }
+
+  function addSteps(delta) {
+    const rec = ensureDayRecord(selectedDateKey);
+    rec.steps = Math.max(0, rec.steps + delta);
+    saveDB();
+    renderAll();
+  }
+
+  function addWatchBurn(calDelta, minDelta) {
+    const rec = ensureDayRecord(selectedDateKey);
+    rec.activeCal = Math.max(0, (rec.activeCal || 0) + calDelta);
+    rec.exMin = Math.max(0, (rec.exMin || 0) + minDelta);
+    saveDB();
+    renderAll();
+  }
+
+  function addSleep(delta) {
+    const rec = ensureDayRecord(selectedDateKey);
+    rec.sleepHours = Math.max(3, Math.min(12, (rec.sleepHours || 7.0) + delta));
+    saveDB();
+    renderAll();
+  }
+
+  function adjustWeight(delta) {
+    currentBodyWeight = Math.max(50, Math.min(95, currentBodyWeight + delta));
+    localStorage.setItem("iosMassPro_v8_BW", currentBodyWeight.toFixed(1));
+    renderAll();
+  }
+
+  function toggleGym(key) {
+    const rec = ensureDayRecord(selectedDateKey);
+    rec.gymDone[key] = !rec.gymDone[key];
+    saveDB();
+    renderAll();
+  }
+
+  function saveWeight(key, val) {
+    localStorage.setItem("iosMassW_" + key, val);
+  }
+
+  function importMonthlyPlan() {
+    const raw = document.getElementById("monthlyJsonBox").value.trim();
+    if (!raw) return;
+    try {
+      const parsed = JSON.parse(raw);
+      customSplits = parsed;
+      localStorage.setItem("iosMassPro_v8_Splits", JSON.stringify(parsed));
+      alert("Monthly Workout Plan Updated Successfully!");
+      renderAll();
+    } catch (e) {
+      alert("Invalid JSON format. Ask your AI trainer for a valid Monthly JSON block.");
+    }
+  }
+
+  function exportBackup() {
+    const data = JSON.stringify({ db, currentBodyWeight, currentTG, customSplits });
+    navigator.clipboard.writeText(data);
+    alert("Full multi-year backup copied to your clipboard!");
+  }
+
+  function switchScreen(screenId, title, btnEl) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById(screenId).classList.add("active");
+    document.getElementById("headerScreenTitle").innerText = title;
+    document.querySelectorAll(".tab-item").forEach(b => b.classList.remove("active"));
+    btnEl.classList.add("active");
+  }
+
+  let timerInt = null;
+  function runTimer(sec) {
+    clearInterval(timerInt);
+    let rem = sec;
+    const el = document.getElementById("wallSitTimer");
+    const fmt = (s) => `${Math.floor(s/60).toString().padStart(2,'0')}:${(s%60).toString().padStart(2,'0')}`;
+    el.innerText = fmt(rem);
+    timerInt = setInterval(() => {
+      rem--;
+      if (rem <= 0) {
+        clearInterval(timerInterval);
+        el.innerText = "DONE! ✅";
+      } else {
+        el.innerText = fmt(rem);
+      }
+    }, 1000);
+  }
+
+  checkAppleHealthUrlParams();
+  renderAll();
+</script>
 </body>
 </html>
